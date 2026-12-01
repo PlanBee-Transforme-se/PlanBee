@@ -1,1 +1,107 @@
 /* Estilos da página home. */
+
+/* Estrutura da Home deslogada */
+
+.home-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--cor-creme);
+    background-image: none;
+}
+
+.home-page main {
+    flex: 1;
+}
+
+/* Cabeçalho */
+
+.home-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 72px;
+    padding: 12px 32px;
+    gap: 24px;
+
+    background: linear-gradient(
+        90deg,
+        #ffda77 0%,
+        #ffda77 10%,
+        var(--cor-secundaria) 30%
+    );
+
+    color: var(--cor-branca);
+    border-bottom: 2px solid var(--cor-primaria);
+}
+
+.home-logo img {
+    width: 160px;
+    display: block;
+}
+
+/* Menu de navegação */
+
+.home-nav ul {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.home-nav a,
+.home-nav button {
+    background: transparent;
+    border: none;
+    color: var(--cor-branca);
+    font-size: 15px;
+    padding: 6px 4px;
+    transition: color 0.2s;
+}
+
+.home-nav a[aria-current="page"] {
+    border-bottom: 2px solid var(--cor-branca);
+}
+
+.home-nav a:hover,
+.home-nav button:hover {
+    color: var(--cor-primaria);
+}
+
+/* Botões de login e cadastro */
+
+.home-auth {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.btn-entrar,
+.btn-cadastro {
+    padding: 10px 26px;
+    border-radius: 30px;
+    font-size: 14px;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+}
+
+.btn-entrar {
+    background: transparent;
+    color: var(--cor-branca);
+    border: 1.5px solid var(--cor-branca);
+}
+
+.btn-cadastro {
+    background-color: var(--cor-primaria);
+    color: var(--cor-secundaria);
+    border: 1.5px solid var(--cor-primaria);
+    font-weight: bold;
+}
+
+.btn-entrar:hover {
+    background-color: var(--cor-menu);
+}
+
+.btn-cadastro:hover {
+    background-color: #ffda77;
+}

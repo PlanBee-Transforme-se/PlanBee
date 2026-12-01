@@ -9,35 +9,158 @@
   <link rel="stylesheet" href="css/themes.css">
   <link rel="stylesheet" href="css/modals.css">
   <link rel="stylesheet" href="css/home.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/modals.js" defer></script>
   <script src="js/auth.js" defer></script>
   <script src="js/planos.js" defer></script>
 </head>
-<body>
-  <!-- Home deslogada: estrutura inicial para desenvolver conforme o Figma. -->
-  <header>
-    <a class="logo" href="index.html">🐝 PlanBee</a>
-    <nav aria-label="Navegação">
-      <a href="index.html" aria-current="page">Início</a>
-      <button type="button" disabled>Planos</button>
-      <a href="#sobre">Sobre</a>
-      <button type="button" disabled>Entrar</button>
-      <button type="button" disabled>Criar conta</button>
-    </nav>
-  </header>
-  <main id="conteudo-principal">
-    <h1>Planeje eventos com facilidade e organização</h1>
-    <p>Organize, planeje e controle todos os detalhes dos seus eventos.</p>
-    <button type="button" disabled>Começar agora</button>
-    <section id="sobre" aria-labelledby="titulo-sobre">
-      <h2 id="titulo-sobre">Sobre o PlanBee</h2>
-      <!-- Conteúdo e recursos da página pública. -->
-    </section>
-    <!-- Modais de login, cadastro e planos serão desenvolvidos aqui. -->
-  </main>
-  <footer class="footer">
-    <p>PlanBee — Projeto 23 | PROA</p>
-  </footer>
+<body class="home-page">
+
+    <!-- Cabeçalho -->
+    <header class="home-header">
+
+        <a class="home-logo" href="index.html">
+            <img src="assets/images/Logo PlanBee 1.svg" alt="PlanBee">
+        </a>
+
+        <nav class="home-nav" aria-label="Menu principal">
+            <ul>
+                <li>
+                    <a href="index.html" aria-current="page">Início</a>
+                </li>
+                <li>
+                    <button type="button" id="btn-planos">Planos</button>
+                </li>
+                <li>
+                    <a href="#sobre">Sobre</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="home-auth">
+            <button type="button" class="btn-entrar" id="btn-login">
+                Entrar
+            </button>
+
+            <button type="button" class="btn-cadastro" id="btn-cadastro">
+                Criar conta
+            </button>
+        </div>
+
+    </header>
+
+    <main id="conteudo-principal">
+
+        <!-- Apresentação principal -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <h1>
+                    Planeje <span>eventos</span><br>
+                    com facilidade<br>
+                    e organização
+                </h1>
+
+                <p>
+                    A PlanBee é a plataforma completa
+                    para organizar, planejar e controlar
+                    todos os detalhes dos seus eventos.
+                </p>
+
+                <button type="button" class="btn-comecar" id="btn-comecar">
+                    Começar agora
+                    <i data-lucide="arrow-right"></i>
+                </button>
+
+            </div>
+
+            <div class="hero-image">
+                <img
+                    src="assets/images/Abelha Mascote de Eventos Académicos 1.png"
+                    alt="Mascote do PlanBee"
+                >
+            </div>
+
+        </section>
+
+        <!-- Recursos da plataforma -->
+        <section class="recursos" id="sobre" aria-label="Recursos do PlanBee">
+
+            <article class="recurso-card">
+
+                <div class="recurso-titulo">
+                    <div class="recurso-icon">
+                        <i data-lucide="calendar-days"></i>
+                    </div>
+                    <h2>Organização centralizada</h2>
+                </div>
+
+                <p>Gerencie seus eventos em um só lugar.</p>
+
+            </article>
+
+            <article class="recurso-card">
+
+                <div class="recurso-titulo">
+                    <div class="recurso-icon">
+                        <i data-lucide="users-round"></i>
+                    </div>
+                    <h2>Trabalho em equipe</h2>
+                </div>
+
+                <p>Planeje e distribua tarefas com o seu time.</p>
+
+            </article>
+
+            <article class="recurso-card">
+
+                <div class="recurso-titulo">
+                    <div class="recurso-icon">
+                        <i data-lucide="square-check"></i>
+                    </div>
+                    <h2>Planejamento inteligente</h2>
+                </div>
+
+                <p>Acompanhe prazos, tarefas e responsáveis.</p>
+
+            </article>
+
+            <article class="recurso-card">
+
+                <div class="recurso-titulo">
+                    <div class="recurso-icon">
+                        <i data-lucide="coins"></i>
+                    </div>
+                    <h2>Controle de orçamento</h2>
+                </div>
+
+                <p>Acompanhe gastos e mantenha o orçamento em dia.</p>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="home-footer">
+
+        <p>PlanBee • Planejamento de Eventos</p>
+
+        <nav aria-label="Menu do rodapé">
+            <ul>
+                <li><button type="button">Ajuda</button></li>
+                <li><button type="button">Feedback</button></li>
+                <li><button type="button">Termos</button></li>
+                <li><button type="button">Privacidade</button></li>
+            </ul>
+        </nav>
+
+    </footer>
+
+    <!-- Modais de login, cadastro e planos -->
+
 </body>
 </html>
