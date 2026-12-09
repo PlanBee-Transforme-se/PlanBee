@@ -19,13 +19,73 @@ if (modalLogin && btnLogin && fecharLogin) {
   });
 }
 
-// Impedir envio enquanto o login não está implementado
+// ==============================
+// LOGIN SIMULADO
+// ==============================
 
 const formLogin = document.querySelector("#form-login");
 
 if (formLogin) {
   formLogin.addEventListener("submit", (event) => {
     event.preventDefault();
+
+    // Capturar os dados do formulário
+
+    const emailLogin = document
+      .querySelector("#login-email")
+      .value.trim()
+      .toLowerCase();
+
+    const senhaLogin = document.querySelector("#login-senha").value;
+
+    // Validar os campos
+
+    if (!emailLogin || !senhaLogin) {
+      alert("Preencha todos os campos.");
+      return;
+    }
+
+    if (senhaLogin.length < 6) {
+      alert("A senha deve possuir pelo menos 6 caracteres.");
+      return;
+    }
+
+    // Buscar usuários cadastrados
+
+    const usuarios = buscarDados(STORAGE_KEYS.USUARIOS, []);
+
+    // Procurar usuário pelo e-mail
+
+    const usuarioEncontrado = usuarios.find((usuario) => {
+      return usuario.email === emailLogin;
+    });
+
+    if (!usuarioEncontrado) {
+      alert("Usuário não encontrado. Verifique o e-mail ou crie uma conta.");
+      return;
+    }
+
+    // Criar a sessão simulada
+
+    const sessao = {
+      usuarioId: usuarioEncontrado.id,
+    };
+
+    // Salvar a sessão
+
+    salvarDados(STORAGE_KEYS.SESSAO, sessao);
+
+    // Finalizar o login
+
+    alert("Login realizado com sucesso!");
+
+    formLogin.reset();
+
+    modalLogin.close();
+
+    // Redirecionar para o Dashboard
+
+    window.location.href = "pages/dashboard.html";
   });
 }
 

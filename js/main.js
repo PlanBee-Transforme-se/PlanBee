@@ -91,10 +91,19 @@ const headerHTML = `
 						<div class="avatar">
 							<i data-lucide="user-round"></i>
 						</div>
-						<span>Usuario</span>
+						<span id="nome-usuario">Usuário</span>
 						<i data-lucide="chevron-down"></i>
 					</button>
 
+					<button
+						class="notification-button"
+						id="btn-logout"
+						type="button"
+						aria-label="Sair"
+						title="Sair"
+				>
+						<i data-lucide="log-out"></i>
+				</button>
 				</div>
 `;
 
@@ -121,28 +130,27 @@ const header = document.querySelector("#header");
 const footer = document.querySelector("#footer");
 
 if (sidebar) {
-    sidebar.innerHTML = sidebarHTML;
+	sidebar.innerHTML = sidebarHTML;
 }
 
 if (header) {
-    header.innerHTML = headerHTML;
+	header.innerHTML = headerHTML;
 }
 
 if (footer) {
-    footer.innerHTML = footerHTML;
+	footer.innerHTML = footerHTML;
 }
 
 // Identificação da página ativa
 
-
 const links = document.querySelectorAll(".sidebar .nav-link");
 
 links.forEach((link) => {
-    if (link.pathname === window.location.pathname) {
-        link.setAttribute("aria-current", "page");
-    } else {
-        link.removeAttribute("aria-current");
-    }
+	if (link.pathname === window.location.pathname) {
+		link.setAttribute("aria-current", "page");
+	} else {
+		link.removeAttribute("aria-current");
+	}
 });
 
 // Atualização do cabeçalho
@@ -150,15 +158,15 @@ links.forEach((link) => {
 const paginaAtual = document.querySelector("#pagina-atual");
 
 const linkAtivo = document.querySelector(
-    '.sidebar .nav-link[aria-current="page"]'
+	'.sidebar .nav-link[aria-current="page"]',
 );
 
 if (paginaAtual && linkAtivo) {
-    paginaAtual.textContent = linkAtivo.textContent.trim();
+	paginaAtual.textContent = linkAtivo.textContent.trim();
 }
 
 // Inicialização dos ícones
 
 if (typeof lucide !== "undefined") {
-    lucide.createIcons();
+	lucide.createIcons();
 }
