@@ -1,44 +1,616 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="PlanBee: organize eventos, tarefas e orçamento em um só lugar.">
-  <title>PlanBee | Início</title>
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/themes.css">
-  <link rel="stylesheet" href="css/modals.css">
-  <link rel="stylesheet" href="css/home.css">
-  <script src="js/storage.js" defer></script>
-  <script src="js/main.js" defer></script>
-  <script src="js/modals.js" defer></script>
-  <script src="js/auth.js" defer></script>
-  <script src="js/planos.js" defer></script>
-</head>
-<body>
-  <!-- Home deslogada: estrutura inicial para desenvolver conforme o Figma. -->
-  <header>
-    <a class="logo" href="index.html">🐝 PlanBee</a>
-    <nav aria-label="Navegação">
-      <a href="index.html" aria-current="page">Início</a>
-      <button type="button" disabled>Planos</button>
-      <a href="#sobre">Sobre</a>
-      <button type="button" disabled>Entrar</button>
-      <button type="button" disabled>Criar conta</button>
-    </nav>
-  </header>
-  <main id="conteudo-principal">
-    <h1>Planeje eventos com facilidade e organização</h1>
-    <p>Organize, planeje e controle todos os detalhes dos seus eventos.</p>
-    <button type="button" disabled>Começar agora</button>
-    <section id="sobre" aria-labelledby="titulo-sobre">
-      <h2 id="titulo-sobre">Sobre o PlanBee</h2>
-      <!-- Conteúdo e recursos da página pública. -->
-    </section>
-    <!-- Modais de login, cadastro e planos serão desenvolvidos aqui. -->
-  </main>
-  <footer class="footer">
-    <p>PlanBee — Projeto 23 | PROA</p>
-  </footer>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="PlanBee: organize eventos, tarefas e orçamento em um só lugar."
+    />
+    <title>PlanBee | Início</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/modals.css" />
+    <link rel="stylesheet" href="css/home.css" />
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/modals.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/planos.js" defer></script>
+  </head>
+
+  <body class="home-page">
+    <!-- Cabeçalho -->
+    <header class="home-header">
+      <a class="home-logo" href="index.html">
+        <img
+          src="assets/images/Logo PlanBee com Calendário e Abelha-1 1.png"
+          alt="PlanBee"
+        />
+      </a>
+
+      <nav class="home-nav" aria-label="Menu principal">
+        <ul>
+          <li>
+            <a href="index.html" aria-current="page">Início</a>
+          </li>
+          <li>
+            <button type="button" id="btn-planos">Planos</button>
+          </li>
+          <li>
+            <a href="#sobre">Sobre</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="home-auth">
+        <button type="button" class="btn-entrar" id="btn-login">Entrar</button>
+
+        <button type="button" class="btn-cadastro" id="btn-cadastro">
+          Criar conta
+        </button>
+      </div>
+    </header>
+
+    <main id="conteudo-principal">
+      <!-- Apresentação principal -->
+      <section class="hero">
+        <!-- Fundo decorativo da Hero -->
+
+        <svg
+          class="hero-background"
+          viewBox="0 0 1024 400"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <!-- Nuvem amarela -->
+          <path
+            d="M420 400
+           C390 210 490 100 610 115
+           C710 -30 820 0 900 105
+           Q960 80 1024 105
+           V400 Z"
+            fill="#ffda77"
+          />
+
+          <!-- Onda amarela -->
+          <path
+            d="M210 400
+           C420 180 570 370 790 285
+           Q920 230 1024 300
+           V400 Z"
+            fill="#ffc329"
+          />
+
+          <!-- Onda inferior -->
+          <path
+            d="M0 400
+           C200 285 310 420 550 380
+           S780 345 900 365
+           Q970 380 1024 360
+           V400 Z"
+            fill="#ffebb3"
+          />
+        </svg>
+        <div class="hero-content">
+          <h1>
+            Planeje <span>eventos</span><br />
+            com facilidade<br />
+            e organização
+          </h1>
+
+          <p>
+            A PlanBee é a plataforma completa para organizar, planejar e
+            controlar todos os detalhes dos seus eventos.
+          </p>
+
+          <button type="button" class="btn-comecar" id="btn-comecar">
+            Começar agora
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </div>
+
+        <div class="hero-image">
+          <svg class="abelha-rastro" viewBox="0 0 300 180" aria-hidden="true">
+            <path
+              d="M10 160
+           C70 130 100 190 155 145
+           S100 65 165 65
+           S230 115 285 35"
+              fill="none"
+              stroke="#111c32"
+              stroke-width="1.5"
+              stroke-dasharray="5 4"
+              stroke-linecap="round"
+            />
+          </svg>
+          <img src="assets/images/mascotehome.png" alt="Mascote do PlanBee" />
+          <div class="hero-calendario" aria-hidden="true">
+            <i data-lucide="calendar-check"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recursos da plataforma -->
+      <section class="recursos" id="sobre" aria-label="Recursos do PlanBee">
+        <article class="recurso-card">
+          <div class="recurso-titulo">
+            <div class="recurso-icon">
+              <i data-lucide="calendar-days"></i>
+            </div>
+            <h2>Organização centralizada</h2>
+          </div>
+
+          <p>Gerencie seus eventos em um só lugar.</p>
+        </article>
+
+        <article class="recurso-card">
+          <div class="recurso-titulo">
+            <div class="recurso-icon">
+              <i data-lucide="users-round"></i>
+            </div>
+            <h2>Trabalho em equipe</h2>
+          </div>
+
+          <p>Planeje e distribua tarefas com o seu time.</p>
+        </article>
+
+        <article class="recurso-card">
+          <div class="recurso-titulo">
+            <div class="recurso-icon">
+              <i data-lucide="square-check"></i>
+            </div>
+            <h2>Planejamento inteligente</h2>
+          </div>
+
+          <p>Acompanhe prazos, tarefas e responsáveis.</p>
+        </article>
+
+        <article class="recurso-card">
+          <div class="recurso-titulo">
+            <div class="recurso-icon">
+              <i data-lucide="coins"></i>
+            </div>
+            <h2>Controle de orçamento</h2>
+          </div>
+
+          <p>Acompanhe gastos e mantenha o orçamento em dia.</p>
+        </article>
+      </section>
+      <h2 class="home-slogan">
+        Planejamento, colaboração e controle
+        <span>em um só lugar.</span>
+      </h2>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="home-footer">
+      <!-- Fundo decorativo do rodapé -->
+      <svg
+        class="footer-background"
+        viewBox="0 0 1024 150"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 120
+           C160 0 280 100 480 100
+           S740 15 890 45
+           S980 65 1024 25
+           V150 H0 Z"
+          fill="#ffda77"
+        />
+      </svg>
+
+      <!-- Favos de mel -->
+      <div class="footer-favos" aria-hidden="true">
+        <i data-lucide="hexagon"></i>
+        <i data-lucide="hexagon"></i>
+        <i data-lucide="hexagon"></i>
+      </div>
+
+      <p>PlanBee • Planejamento de Eventos</p>
+
+      <nav aria-label="Menu do rodapé">
+        <ul>
+          <li><button type="button">Ajuda</button></li>
+          <li><button type="button">Feedback</button></li>
+          <li><button type="button">Termos</button></li>
+          <li><button type="button">Privacidade</button></li>
+        </ul>
+      </nav>
+    </footer>
+
+    <!-- Modais de login, cadastro e planos -->
+
+    <!-- Modal de login -->
+
+    <dialog class="auth-modal" id="modal-login" aria-labelledby="titulo-login">
+      <header class="auth-header">
+        <button
+          type="button"
+          class="auth-fechar"
+          id="fechar-login"
+          aria-label="Fechar login"
+        >
+          <i data-lucide="x"></i>
+        </button>
+
+        <div class="auth-logo">
+          <img src="assets/images/mascotehome.png" alt="" />
+
+          <div>
+            <strong>Plan<span>Bee</span></strong>
+            <p>Planejamento de Eventos.</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="auth-content">
+        <h2 id="titulo-login">Boas-vindas a PlanBee</h2>
+
+        <p class="auth-descricao">
+          Acesse a plataforma e organize seus eventos com praticidade, controle
+          e colaboração.
+        </p>
+
+        <form id="form-login" class="auth-form">
+          <div class="auth-input">
+            <i data-lucide="mail"></i>
+
+            <input
+              type="email"
+              id="login-email"
+              aria-label="E-mail"
+              placeholder="Digite seu e-mail"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="auth-input">
+            <i data-lucide="lock-keyhole"></i>
+
+            <input
+              type="password"
+              id="login-senha"
+              aria-label="Senha"
+              placeholder="Digite sua senha"
+              required
+            />
+
+            <button type="button" id="mostrar-senha" aria-label="Mostrar senha">
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+
+          <button type="submit" class="auth-submit">
+            Entrar
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </form>
+
+        <div class="auth-divisor">
+          <span>ou</span>
+        </div>
+
+        <div class="auth-social">
+          <button type="button" class="btn-google">
+            <img src="assets/icons/google.svg" alt="" />
+            Continuar com Google
+          </button>
+
+          <button type="button" class="btn-discord">
+            <img src="assets/icons/discord.svg" alt="" />
+            Continuar com Discord
+          </button>
+        </div>
+
+        <div class="auth-links">
+          <p>
+            Não tem uma conta?
+            <button type="button" id="login-criar-conta">Criar conta</button>
+          </p>
+
+          <button type="button" id="esqueci-senha">Esqueceu a senha?</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Modal de cadastro -->
+
+    <dialog
+      class="auth-modal cadastro-modal"
+      id="modal-cadastro"
+      aria-labelledby="titulo-cadastro"
+    >
+      <header class="auth-header">
+        <button
+          type="button"
+          class="auth-fechar"
+          id="fechar-cadastro"
+          aria-label="Fechar cadastro"
+        >
+          <i data-lucide="x"></i>
+        </button>
+
+        <div class="auth-logo">
+          <img src="assets/images/mascotehome.png" alt="" />
+
+          <div>
+            <strong>Plan<span>Bee</span></strong>
+            <p>Planejamento de Eventos.</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="cadastro-content">
+        <!-- Coluna esquerda -->
+
+        <div class="cadastro-form-area">
+          <h2 id="titulo-cadastro">Boas-vindas a PlanBee</h2>
+
+          <p class="auth-descricao">
+            Cadastre-se e acesse a plataforma, organize seus eventos com
+            praticidade, controle e colaboração.
+          </p>
+
+          <form class="auth-form" id="form-cadastro">
+            <div class="auth-input">
+              <i data-lucide="user-round"></i>
+
+              <input
+                type="text"
+                id="cadastro-nome"
+                aria-label="Nome"
+                placeholder="Digite seu nome"
+                required
+              />
+            </div>
+
+            <div class="auth-input">
+              <i data-lucide="mail"></i>
+
+              <input
+                type="email"
+                id="cadastro-email"
+                aria-label="E-mail"
+                placeholder="Digite seu e-mail"
+                required
+              />
+            </div>
+
+            <div class="auth-input">
+              <i data-lucide="lock-keyhole"></i>
+
+              <input
+                type="password"
+                id="cadastro-senha"
+                aria-label="Senha"
+                placeholder="Digite sua senha"
+                autocomplete="new-password"
+                required
+              />
+            </div>
+
+            <div class="auth-input">
+              <i data-lucide="shield-check"></i>
+
+              <input
+                type="password"
+                id="cadastro-confirmar-senha"
+                aria-label="Confirme sua senha"
+                placeholder="Confirme sua senha"
+                autocomplete="new-password"
+                required
+              />
+            </div>
+
+            <button type="submit" class="auth-submit">
+              Criar conta
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </form>
+
+          <p class="cadastro-termos">
+            Ao continuar, você concorda com nosso
+            <strong>Contrato de Usuário</strong>
+            e reconhece que compreende nossa
+            <strong>Política de Privacidade.</strong>
+          </p>
+        </div>
+
+        <!-- Divisor vertical -->
+
+        <div class="cadastro-divisor">
+          <span>ou</span>
+        </div>
+
+        <!-- Coluna direita -->
+
+        <div class="cadastro-social-area">
+          <div class="auth-social">
+            <button type="button" class="btn-google">
+              <img src="assets/icons/google.svg" alt="" />
+              Continuar com Google
+            </button>
+
+            <button type="button" class="btn-discord">
+              <img src="assets/icons/discord.svg" alt="" />
+              Continuar com Discord
+            </button>
+          </div>
+
+          <div class="auth-links">
+            <p>
+              Já tem uma conta?
+              <button type="button" id="cadastro-entrar">
+                Entrar com a conta
+              </button>
+            </p>
+          </div>
+
+          <div class="cadastro-favos" aria-hidden="true">
+            <i data-lucide="hexagon"></i>
+            <i data-lucide="hexagon"></i>
+            <i data-lucide="hexagon"></i>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Modal de planos -->
+
+    <dialog
+      class="auth-modal planos-modal"
+      id="modal-planos"
+      aria-labelledby="titulo-planos"
+    >
+      <header class="auth-header">
+        <button
+          type="button"
+          class="auth-fechar"
+          id="fechar-planos"
+          aria-label="Fechar planos"
+        >
+          <i data-lucide="x"></i>
+        </button>
+
+        <div class="auth-logo">
+          <img src="assets/images/mascotehome.png" alt="" />
+
+          <div>
+            <strong>Plan<span>Bee</span></strong>
+            <p>Planejamento de Eventos.</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="planos-content">
+        <h2 id="titulo-planos">Escolha o plano ideal</h2>
+
+        <p class="auth-descricao">
+          Organize seus eventos com os recursos que você precisa, do seu jeito e
+          no seu ritmo.
+        </p>
+
+        <!-- Seletor mensal e anual -->
+
+        <div class="planos-periodo">
+          <span>Mensal</span>
+
+          <label class="plano-switch">
+            <input
+              type="checkbox"
+              id="periodo-anual"
+              aria-label="Selecionar plano anual"
+            />
+            <span class="switch-slider"></span>
+          </label>
+
+          <span>Anual</span>
+
+          <span class="plano-desconto"> Economize até 20% </span>
+        </div>
+
+        <!-- Cards dos planos -->
+
+        <div class="planos-lista">
+          <!-- Plano grátis -->
+
+          <article class="plano-card">
+            <h3>
+              <i data-lucide="calendar-days"></i>
+              Grátis
+            </h3>
+
+            <p class="plano-descricao">
+              Ideal para começar a organizar seus eventos.
+            </p>
+
+            <div class="plano-preco">
+              <strong>R$ 0</strong>
+              <small>para sempre</small>
+            </div>
+
+            <ul class="plano-beneficios">
+              <li><i data-lucide="check"></i>Criar até 3 eventos</li>
+              <li><i data-lucide="check"></i>Planejamento básico</li>
+              <li><i data-lucide="check"></i>Controle de orçamento</li>
+              <li><i data-lucide="check"></i>Tarefas e responsáveis</li>
+            </ul>
+
+            <button type="button" class="plano-btn" data-plano="gratis">
+              Começar grátis
+            </button>
+          </article>
+
+          <!-- Plano Pro -->
+
+          <article class="plano-card plano-popular">
+            <span class="plano-badge">
+              <i data-lucide="star"></i>
+              Mais popular
+            </span>
+
+            <h3>
+              <i data-lucide="zap"></i>
+              Pro
+            </h3>
+
+            <p class="plano-descricao">
+              Mais recursos para planejar e executar seus eventos com
+              eficiência.
+            </p>
+
+            <div class="plano-preco">
+              <strong id="preco-pro">R$ 29</strong>
+              <small class="preco-periodo">/mês</small>
+            </div>
+
+            <ul class="plano-beneficios">
+              <li><i data-lucide="check"></i>Eventos ilimitados</li>
+              <li><i data-lucide="check"></i>Controle completo de orçamento</li>
+              <li><i data-lucide="check"></i>Relatórios e exportação</li>
+            </ul>
+
+            <button type="button" class="plano-btn" data-plano="pro">
+              Assinar Pro
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </article>
+
+          <!-- Plano Equipe -->
+
+          <article class="plano-card">
+            <h3>
+              <i data-lucide="users-round"></i>
+              Equipe
+            </h3>
+
+            <p class="plano-descricao">
+              Colaboração e controle para times que organizam eventos juntos.
+            </p>
+
+            <div class="plano-preco">
+              <strong id="preco-equipe">R$ 79</strong>
+              <small class="preco-periodo">/mês</small>
+            </div>
+
+            <ul class="plano-beneficios">
+              <li><i data-lucide="check"></i>Tudo do plano Pro</li>
+              <li><i data-lucide="check"></i>Colaboração em equipe</li>
+              <li><i data-lucide="check"></i>Permissões por função</li>
+              <li><i data-lucide="check"></i>Suporte prioritário</li>
+            </ul>
+
+            <button type="button" class="plano-btn" data-plano="equipe">
+              Assinar Equipe
+            </button>
+          </article>
+        </div>
+      </div>
+    </dialog>
+  </body>
 </html>
