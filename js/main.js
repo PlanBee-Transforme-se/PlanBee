@@ -170,3 +170,36 @@ if (paginaAtual && linkAtivo) {
 if (typeof lucide !== "undefined") {
 	lucide.createIcons();
 }
+
+// Aplicação das configurações do usuário (tema, cor, nome e foto)
+// Requer storage.js carregado ANTES deste arquivo.
+
+function aplicarPreferencias() {
+    if (typeof obterConfiguracoes !== "function") return;
+
+    const { tema, cor, nome, foto } = obterConfiguracoes();
+    const raiz = document.documentElement;
+
+    raiz.dataset.tema = tema;
+
+    if (cor && cor !== "amarelo") {
+        raiz.dataset.cor = cor;
+    } else {
+        delete raiz.dataset.cor;
+    }
+
+    const rotulo = document.querySelector(".profile-button span");
+    const avatar = document.querySelector(".avatar");
+
+    if (rotulo) rotulo.textContent = nome;
+
+    if (avatar && foto) {
+        const img = document.createElement("img");
+        img.src = foto;
+        img.alt = "";
+        img.style.cssText = "width:100%;height:100%;border-radius:50%;object-fit:cover";
+        avatar.replaceChildren(img);
+    }
+}
+
+aplicarPreferencias();

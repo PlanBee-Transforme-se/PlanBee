@@ -8,10 +8,19 @@
       content="PlanBee: organize eventos, tarefas e orçamento em um só lugar."
     />
     <title>PlanBee | Configurações</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&family=Montserrat:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
     <link rel="stylesheet" href="../css/global.css" />
     <link rel="stylesheet" href="../css/themes.css" />
     <link rel="stylesheet" href="../css/modals.css" />
     <link rel="stylesheet" href="../css/configuracoes.css" />
+
     <script src="https://unpkg.com/lucide@latest" defer></script>
     <script src="../js/storage.js" defer></script>
     <script src="../js/main.js" defer></script>
@@ -20,24 +29,259 @@
     <script src="../js/planos.js" defer></script>
   </head>
   <body class="app-layout">
-    <!-- Menu lateral -->
     <div class="app-shell">
       <aside class="sidebar" id="sidebar"></aside>
 
       <div class="app-main">
-        <!-- Cabeçalho -->
         <header class="topbar" id="header"></header>
 
-        <!-- Conteúdo específico da página -->
-        <main class="main-content" id="conteudo-principal">
-          <h1>Configurações</h1>
-          <!-- Personalização, planos, segurança, notificações e privacidade. -->
-          <!-- Preferências e fluxos demonstrativos, somente no navegador. -->
+        <main class="main-content config" id="conteudo-principal">
+          <!-- Banner -->
+          <section class="config-banner">
+            <span class="config-banner-icone"><i data-lucide="settings"></i></span>
+            <div>
+              <h1>Configurações</h1>
+              <p>Personalize sua experiência no PlanBee</p>
+            </div>
+          </section>
+
+          <!-- Abas -->
+          <div class="config-abas" role="tablist" aria-label="Seções de configurações">
+            <button class="aba" role="tab" id="aba-personalizacao" aria-controls="painel-personalizacao" aria-selected="true" type="button">
+              <i data-lucide="user-round"></i>Personalização
+            </button>
+            <button class="aba" role="tab" id="aba-planos" aria-controls="painel-planos" aria-selected="false" tabindex="-1" type="button">
+              <i data-lucide="crown"></i>Planos
+            </button>
+            <button class="aba" role="tab" id="aba-seguranca" aria-controls="painel-seguranca" aria-selected="false" tabindex="-1" type="button">
+              <i data-lucide="lock"></i>Segurança
+            </button>
+            <button class="aba" role="tab" id="aba-notificacoes" aria-controls="painel-notificacoes" aria-selected="false" tabindex="-1" type="button">
+              <i data-lucide="bell"></i>Notificações
+            </button>
+            <button class="aba" role="tab" id="aba-privacidade" aria-controls="painel-privacidade" aria-selected="false" tabindex="-1" type="button">
+              <i data-lucide="shield"></i>Privacidade
+            </button>
+          </div>
+
+          <!-- Personalização -->
+          <section class="painel" id="painel-personalizacao" role="tabpanel" aria-labelledby="aba-personalizacao">
+            <div class="config-coluna">
+              <article class="card config-card">
+                <header class="card-titulo">
+                  <i data-lucide="palette"></i>
+                  <div>
+                    <h2>Personalização</h2>
+                    <p>Deixe a PlanBee com a sua cara!</p>
+                  </div>
+                </header>
+
+                <div class="foto-linha">
+                  <div class="foto-avatar" id="foto-avatar" aria-hidden="true">T</div>
+                  <input type="file" id="foto-input" accept="image/*" hidden />
+                  <button class="btn-contorno" id="foto-botao" type="button">
+                    <i data-lucide="upload"></i>Alterar foto
+                  </button>
+                  <button class="btn-link" id="foto-remover" type="button" hidden>Remover foto</button>
+                </div>
+
+                <label class="campo" for="nome-exibicao">
+                  <span>Nome de exibição</span>
+                  <input type="text" id="nome-exibicao" maxlength="30" autocomplete="nickname" />
+                </label>
+
+                <fieldset class="grupo">
+                  <legend>Tema da interface</legend>
+                  <div class="temas">
+                    <label class="tema-opcao">
+                      <input type="radio" name="tema" value="claro" />
+                      <i data-lucide="sun"></i><span>Claro</span>
+                    </label>
+                    <label class="tema-opcao">
+                      <input type="radio" name="tema" value="escuro" />
+                      <i data-lucide="moon"></i><span>Escuro</span>
+                    </label>
+                    <label class="tema-opcao">
+                      <input type="radio" name="tema" value="automatico" />
+                      <i data-lucide="monitor"></i><span>Automático</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="grupo">
+                  <legend>Cor principal</legend>
+                  <div class="cores">
+                    <label class="cor-opcao" style="--c:#1e3f7a" title="Azul">
+                      <input type="radio" name="cor" value="azul" aria-label="Azul" /><i data-lucide="check"></i>
+                    </label>
+                    <label class="cor-opcao" style="--c:#ffc329" title="Amarelo">
+                      <input type="radio" name="cor" value="amarelo" aria-label="Amarelo" /><i data-lucide="check"></i>
+                    </label>
+                    <label class="cor-opcao" style="--c:#b794f6" title="Lilás">
+                      <input type="radio" name="cor" value="lilas" aria-label="Lilás" /><i data-lucide="check"></i>
+                    </label>
+                    <label class="cor-opcao" style="--c:#7ec96f" title="Verde">
+                      <input type="radio" name="cor" value="verde" aria-label="Verde" /><i data-lucide="check"></i>
+                    </label>
+                    <label class="cor-opcao" style="--c:#ff7a9c" title="Rosa">
+                      <input type="radio" name="cor" value="rosa" aria-label="Rosa" /><i data-lucide="check"></i>
+                    </label>
+                  </div>
+                </fieldset>
+              </article>
+
+              <article class="card config-card">
+                <h2 class="titulo-simples">Outras opções</h2>
+                <div class="opcoes-grade">
+                  <label class="opcao" for="idioma">
+                    <i data-lucide="globe"></i>
+                    <span><strong>Idioma</strong>
+                      <select id="idioma">
+                        <option value="pt-BR">Português</option>
+                        <option value="en" disabled>English (em breve)</option>
+                        <option value="es" disabled>Español (em breve)</option>
+                      </select>
+                    </span>
+                  </label>
+                  <button class="opcao perigo" type="button" data-acao="excluir">
+                    <i data-lucide="trash-2"></i>
+                    <span><strong>Excluir conta</strong><small>Excluir minha conta</small></span>
+                  </button>
+                  <button class="opcao" type="button" data-acao="exportar">
+                    <i data-lucide="download"></i>
+                    <span><strong>Exportar dados</strong><small>Baixar meus dados</small></span>
+                  </button>
+                  <a class="opcao" href="sobre.html">
+                    <i data-lucide="circle-help"></i>
+                    <span><strong>Ajuda e suporte</strong><small>Central de ajuda</small></span>
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <div class="config-coluna">
+              <article class="card config-card">
+                <header class="card-titulo">
+                  <i data-lucide="crown"></i>
+                  <div>
+                    <h2>Planos e assinatura</h2>
+                    <p>Escolha o plano ideal para você</p>
+                  </div>
+                </header>
+                <div class="plano-destaque" id="plano-resumo"></div>
+                <p class="plano-renovacao">
+                  <i data-lucide="calendar-days"></i>
+                  <span id="plano-renovacao"></span>
+                </p>
+              </article>
+
+              <article class="card config-card sair">
+                <header class="card-titulo">
+                  <i data-lucide="log-out"></i>
+                  <h2>Sair da conta</h2>
+                </header>
+                <p>Deseja sair da PlanBee?</p>
+                <p class="nota">Você poderá acessar sua conta novamente a qualquer momento.</p>
+                <button class="btn-contorno" type="button" data-acao="sair">
+                  <i data-lucide="log-out"></i>Sair da conta
+                </button>
+              </article>
+            </div>
+          </section>
+
+          <!-- Planos -->
+          <section class="painel painel-unico painel-planos" id="painel-planos" role="tabpanel" aria-labelledby="aba-planos" hidden>
+            <article class="card config-card">
+              <header class="card-titulo">
+                <i data-lucide="crown"></i>
+                <div><h2>Planos e assinatura</h2><p>Compare e gerencie o seu plano. Fluxo demonstrativo, sem cobrança real.</p></div>
+              </header>
+              <div class="planos-grade" id="planos-grade"></div>
+            </article>
+          </section>
+
+          <!-- Segurança -->
+          <section class="painel painel-unico" id="painel-seguranca" role="tabpanel" aria-labelledby="aba-seguranca" hidden>
+            <article class="card config-card">
+              <header class="card-titulo">
+                <i data-lucide="lock"></i>
+                <div><h2>Segurança</h2><p>Mantenha sua conta protegida. Demonstração: nada é enviado a um servidor.</p></div>
+              </header>
+              <form class="form-senha" id="form-senha" novalidate>
+                <label class="campo" for="senha-atual"><span>Senha atual</span>
+                  <input type="password" id="senha-atual" autocomplete="current-password" /></label>
+                <label class="campo" for="senha-nova"><span>Nova senha</span>
+                  <input type="password" id="senha-nova" autocomplete="new-password" aria-describedby="senha-ajuda" /></label>
+                <label class="campo" for="senha-confirma"><span>Confirmar nova senha</span>
+                  <input type="password" id="senha-confirma" autocomplete="new-password" /></label>
+                <p class="nota" id="senha-ajuda">Use pelo menos 8 caracteres.</p>
+                <p class="erro" id="senha-erro" role="alert" hidden></p>
+                <button class="btn-primary" type="submit">Salvar nova senha</button>
+              </form>
+              <label class="interruptor">
+                <span><strong>Verificação em duas etapas</strong><small>Peça um código extra ao entrar.</small></span>
+                <input type="checkbox" role="switch" data-pref="seguranca.doisFatores" />
+              </label>
+            </article>
+          </section>
+
+          <!-- Notificações -->
+          <section class="painel painel-unico" id="painel-notificacoes" role="tabpanel" aria-labelledby="aba-notificacoes" hidden>
+            <article class="card config-card">
+              <header class="card-titulo">
+                <i data-lucide="bell"></i>
+                <div><h2>Notificações</h2><p>Escolha o que você quer receber.</p></div>
+              </header>
+              <label class="interruptor">
+                <span><strong>Lembretes de tarefas</strong><small>Avisos de prazos no planejamento.</small></span>
+                <input type="checkbox" role="switch" data-pref="notificacoes.tarefas" />
+              </label>
+              <label class="interruptor">
+                <span><strong>Alertas de orçamento</strong><small>Aviso quando os gastos passarem de 80%.</small></span>
+                <input type="checkbox" role="switch" data-pref="notificacoes.orcamento" />
+              </label>
+              <label class="interruptor">
+                <span><strong>Novidades por e-mail</strong><small>Recursos novos e dicas do PlanBee.</small></span>
+                <input type="checkbox" role="switch" data-pref="notificacoes.novidades" />
+              </label>
+            </article>
+          </section>
+
+          <!-- Privacidade -->
+          <section class="painel painel-unico" id="painel-privacidade" role="tabpanel" aria-labelledby="aba-privacidade" hidden>
+            <article class="card config-card">
+              <header class="card-titulo">
+                <i data-lucide="shield"></i>
+                <div><h2>Privacidade</h2><p>Controle quem vê o quê. Seus dados ficam apenas neste navegador.</p></div>
+              </header>
+              <label class="interruptor">
+                <span><strong>Perfil visível para a equipe</strong><small>Mostrar nome e foto nas tarefas.</small></span>
+                <input type="checkbox" role="switch" data-pref="privacidade.perfilVisivel" />
+              </label>
+              <label class="interruptor">
+                <span><strong>Dados de uso</strong><small>Ajude a melhorar o PlanBee com dados anônimos.</small></span>
+                <input type="checkbox" role="switch" data-pref="privacidade.dadosUso" />
+              </label>
+            </article>
+          </section>
         </main>
       </div>
     </div>
 
-    <!-- Rodapé -->
     <footer class="footer" id="footer"></footer>
+
+    <!-- Confirmação -->
+    <dialog class="dialogo" id="dialogo">
+      <form method="dialog">
+        <h2 id="dialogo-titulo"></h2>
+        <p id="dialogo-texto"></p>
+        <div class="dialogo-acoes">
+          <button class="btn-contorno" value="cancelar">Voltar</button>
+          <button class="btn-primary" id="dialogo-confirmar" value="confirmar"></button>
+        </div>
+      </form>
+    </dialog>
+
+    <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
   </body>
 </html>

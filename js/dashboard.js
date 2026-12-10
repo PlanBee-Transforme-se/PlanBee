@@ -45,7 +45,7 @@ if (!sessao || !sessao.usuarioId) {
         const nomeUsuario = document.querySelector("#nome-usuario");
 
         if (nomeUsuario) {
-            nomeUsuario.textContent = usuarioLogado.nome;
+            nomeUsuario.textContent = obterNomeExibicao();
         }
 
         // Atualizar a saudação do Dashboard
@@ -53,7 +53,7 @@ if (!sessao || !sessao.usuarioId) {
         const saudacaoUsuario = document.querySelector("#saudacao-usuario");
 
         if (saudacaoUsuario) {
-            saudacaoUsuario.textContent = `Olá, ${usuarioLogado.nome}!`;
+            saudacaoUsuario.textContent = `Olá, ${obterNomeExibicao()}!`;
         }
 
         // ==============================

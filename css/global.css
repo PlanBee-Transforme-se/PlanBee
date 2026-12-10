@@ -487,3 +487,13 @@ img {
         max-width: 120px;
     }
 }
+
+@media (min-width: 651px) {
+    .sidebar {
+        position: sticky;
+        top: var(--espacamento);
+        align-self: flex-start;
+        height: calc(100vh - 2 * var(--espacamento));
+        overflow-y: auto;
+    }
+}

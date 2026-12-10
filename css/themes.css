@@ -1,1 +1,56 @@
 /* Variáveis e estilos dos temas claro, escuro e automático. */
+
+/* Tokens de superfície (claro = padrão) */
+:root {
+    --superficie: #ffffff;
+    --superficie-2: #f4f6fa;
+    --texto-suave: #5b6577;
+    --borda-suave: #e3e7ee;
+    --destaque-fundo: #fff1cf;
+}
+
+/* Escuro */
+:root[data-tema="escuro"] {
+    --fundo-global: linear-gradient(180deg, #0b1220, #1b2236);
+    --cor-texto: #e8ecf4;
+    --superficie: #18233b;
+    --superficie-2: #22304d;
+    --texto-suave: #a3aec2;
+    --borda-suave: #31405f;
+    --destaque-fundo: #2b3350;
+    color-scheme: dark;
+}
+
+/* Automático: segue o sistema */
+@media (prefers-color-scheme: dark) {
+    :root[data-tema="automatico"] {
+        --fundo-global: linear-gradient(180deg, #0b1220, #1b2236);
+        --cor-texto: #e8ecf4;
+        --superficie: #18233b;
+        --superficie-2: #22304d;
+        --texto-suave: #a3aec2;
+        --borda-suave: #31405f;
+        --destaque-fundo: #2b3350;
+        color-scheme: dark;
+    }
+}
+
+.card {
+    background-color: var(--superficie);
+}
+
+/* Cor principal */
+:root[data-cor="azul"] { --cor-primaria: #1e3f7a; }
+:root[data-cor="lilas"] { --cor-primaria: #b794f6; }
+:root[data-cor="verde"] { --cor-primaria: #7ec96f; }
+:root[data-cor="rosa"] { --cor-primaria: #ff7a9c; }
+
+/* Azul é escuro: texto claro sobre a cor principal */
+:root[data-cor="azul"] .nav-link:hover,
+:root[data-cor="azul"] .nav-link[aria-current="page"],
+:root[data-cor="azul"] .btn-primary {
+    color: #ffffff;
+}
+:root[data-cor="azul"] .avatar {
+    color: #ffffff;
+}
