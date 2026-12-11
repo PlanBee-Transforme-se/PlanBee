@@ -1,1 +1,666 @@
-/* Estilos da Home logada. */
+
+/* ========================================
+   DASHBOARD - ESTRUTURA PRINCIPAL
+======================================== */
+
+.dashboard-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+
+/* ========================================
+   APRESENTAÇÃO DO DASHBOARD
+======================================== */
+
+.dashboard-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    min-height: 150px;
+    padding: 20px 24px;
+
+    position: relative;
+    overflow: hidden;
+
+    background-color: var(--cor-creme);
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra);
+}
+
+.dashboard-hero__content {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.dashboard-hero__content h1 {
+    font-size: clamp(25px, 2.5vw, 34px);
+    color: var(--cor-secundaria);
+    margin-bottom: 8px;
+}
+
+.dashboard-hero__content p {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 430px;
+    margin-bottom: 16px;
+    color: var(--cor-texto);
+}
+
+.dashboard-hero__image {
+    width: min(38%, 340px);
+    max-height: 145px;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Botão Novo Evento */
+
+.btn-novo-evento {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 11px 20px;
+
+    background-color: var(--cor-secundaria);
+    color: var(--cor-branca);
+
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+
+    transition: background-color 0.2s;
+}
+
+.btn-novo-evento:hover {
+    background-color: var(--cor-menu);
+}
+
+.btn-novo-evento svg {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ========================================
+   INDICADORES
+======================================== */
+
+.dashboard-stats {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.stat-card {
+    flex: 1 1 0;
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px;
+
+    background-color: var(--cor-branca);
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra);
+}
+
+.stat-card__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    background-color: #ffda77;
+    color: var(--cor-secundaria);
+    border-radius: 12px;
+}
+
+.stat-card__icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.stat-card strong {
+    display: block;
+    margin-bottom: 3px;
+
+    font-size: clamp(19px, 2vw, 27px);
+    color: var(--cor-texto);
+    white-space: nowrap;
+}
+
+.stat-card p {
+    font-size: 12px;
+    line-height: 1.3;
+    color: #4b5563;
+}
+
+
+/* ========================================
+   RESUMO DO ORÇAMENTO E TAREFAS
+======================================== */
+
+.dashboard-overview {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.dashboard-panel {
+    min-width: 0;
+    padding: 16px;
+
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra);
+}
+
+.budget-panel {
+    flex: 1.15 1 0;
+
+    background-color: var(--cor-secundaria);
+    color: var(--cor-branca);
+}
+
+.tasks-panel {
+    flex: 1 1 0;
+
+    background-color: var(--cor-branca);
+    color: var(--cor-texto);
+}
+
+/* Cabeçalho dos painéis */
+
+.dashboard-panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 14px;
+}
+
+.dashboard-panel__header h2 {
+    font-size: 18px;
+    line-height: 1.3;
+}
+
+.dashboard-panel__header a {
+    font-size: 12px;
+    white-space: nowrap;
+    color: inherit;
+}
+
+.dashboard-panel__header a:hover {
+    text-decoration: underline;
+}
+
+.budget-panel .dashboard-panel__header h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.budget-panel .dashboard-panel__header h2 svg {
+    color: var(--cor-primaria);
+}
+
+/* Filtro de orçamento */
+
+.budget-panel select {
+    max-width: 155px;
+    min-width: 0;
+
+    padding: 7px 9px;
+
+    background-color: var(--cor-branca);
+    color: var(--cor-texto);
+
+    border: none;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+
+/* ========================================
+   GRÁFICO DO ORÇAMENTO
+======================================== */
+
+.budget-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 16px;
+
+    min-height: 160px;
+}
+
+/* Gráfico circular */
+
+
+.budget-chart {
+    --orcamento-pago: 0%;
+    --orcamento-pendente: 0%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 145px;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: conic-gradient(
+        var(--cor-primaria) 0 var(--orcamento-pago),
+        #ffda77 var(--orcamento-pago)
+            calc(var(--orcamento-pago) + var(--orcamento-pendente)),
+        var(--cor-creme)
+            calc(var(--orcamento-pago) + var(--orcamento-pendente))
+            100%
+    );
+}
+
+
+.budget-chart__center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 68%;
+    height: 68%;
+
+    background-color: var(--cor-secundaria);
+    border-radius: 50%;
+
+    text-align: center;
+}
+
+.budget-chart__center strong {
+    font-size: 19px;
+    white-space: nowrap;
+}
+
+.budget-chart__center span {
+    font-size: 11px;
+    color: var(--cor-texto-claro);
+}
+
+/* Legenda */
+
+.budget-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.budget-legend__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding-bottom: 9px;
+
+    border-bottom: 1px solid var(--cor-borda);
+    font-size: 12px;
+}
+
+.budget-legend__item strong {
+    margin-left: auto;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+.budget-legend__dot {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    border-radius: 4px;
+}
+
+.budget-legend__dot--paid {
+    background-color: var(--cor-primaria);
+}
+
+.budget-legend__dot--pending {
+    background-color: #ffda77;
+}
+
+.budget-legend__dot--available {
+    background-color: var(--cor-creme);
+}
+
+/* ========================================
+   PRÓXIMAS TAREFAS
+======================================== */
+
+.tasks-panel .dashboard-panel__header h2 {
+    color: var(--cor-texto);
+}
+
+.upcoming-tasks {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.upcoming-tasks li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-width: 0;
+    font-size: 12px;
+}
+
+.upcoming-tasks input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    accent-color: var(--cor-primaria);
+}
+
+.upcoming-tasks .task-title {
+    flex: 1;
+    min-width: 0;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.upcoming-tasks .task-date {
+    flex-shrink: 0;
+
+    padding: 5px 11px;
+
+    background-color: #ffda77;
+    color: var(--cor-secundaria);
+
+    border-radius: 20px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   MEUS EVENTOS
+======================================== */
+
+.dashboard-events {
+    padding: 16px;
+
+    background-color: var(--cor-secundaria);
+    color: var(--cor-branca);
+
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra);
+}
+
+.dashboard-events .dashboard-panel__header {
+    margin-bottom: 14px;
+}
+
+.dashboard-events .dashboard-panel__header h2 {
+    color: var(--cor-branca);
+}
+
+.dashboard-events .dashboard-panel__header a {
+    color: var(--cor-texto-claro);
+}
+
+/* Área dos cards */
+
+.dashboard-events__content {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.event-cards {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+/* Card individual de evento */
+
+.event-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    flex: 1 1 0;
+    min-width: 0;
+
+    padding: 12px;
+
+    background-color: #f7f7f5;
+    color: var(--cor-texto);
+
+    border-radius: 12px;
+}
+
+.event-card__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    background-color: #171717;
+    color: var(--cor-branca);
+
+    border-radius: 10px;
+}
+
+.event-card__icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.event-card__info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    min-width: 0;
+}
+
+.event-card__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.event-card__date {
+    font-size: 11px;
+    color: #4b5563;
+}
+
+.event-card__status {
+    align-self: flex-start;
+
+    padding: 5px 9px;
+
+    border-radius: 20px;
+    font-size: 10px;
+    white-space: nowrap;
+
+    background-color: #e5e7eb;
+    color: var(--cor-texto);
+}
+
+.event-card__status--em-andamento {
+    background-color: #ffebb3;
+}
+
+.event-card__status--concluido {
+    background-color: #dbeafe;
+}
+
+/* Botão Criar Evento */
+
+.btn-criar-evento {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    flex: 0 0 135px;
+    min-height: 90px;
+
+    background-color: #f1f1ed;
+    color: var(--cor-texto);
+
+    border: 1px dashed #a5a5a5;
+    border-radius: 12px;
+
+    font-size: 12px;
+    text-align: center;
+
+    transition: background-color 0.2s;
+}
+
+.btn-criar-evento:hover {
+    background-color: #ffda77;
+}
+
+.btn-criar-evento svg {
+    width: 26px;
+    height: 26px;
+}
+
+
+/* ========================================
+   ESTADOS VAZIOS
+======================================== */
+
+.empty-state {
+    display: none;
+
+    padding: 18px;
+    color: var(--cor-texto-claro);
+
+    font-size: 13px;
+    text-align: center;
+}
+
+.empty-state.is-visible {
+    display: block;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 1050px) {
+
+    .stat-card {
+        padding: 12px 10px;
+        gap: 8px;
+    }
+
+    .stat-card__icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .budget-chart {
+        width: 125px;
+    }
+
+    .budget-content {
+        gap: 10px;
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .dashboard-overview {
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .dashboard-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .dashboard-hero__content {
+        width: 100%;
+    }
+
+    .dashboard-hero__image {
+        align-self: flex-end;
+        width: 190px;
+        max-height: 120px;
+    }
+
+    .dashboard-stats {
+        flex-wrap: wrap;
+    }
+
+    .stat-card {
+        flex: 1 1 calc(50% - 8px);
+    }
+
+    .budget-content {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .budget-legend {
+        flex: 1 1 100%;
+    }
+
+    .dashboard-events__content {
+        flex-direction: column;
+    }
+
+    .event-cards {
+        flex-direction: column;
+    }
+
+    .btn-criar-evento {
+        flex-basis: auto;
+        min-height: 70px;
+    }
+
+    .dashboard-panel__header {
+        flex-wrap: wrap;
+    }
+
+}
