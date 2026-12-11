@@ -1,52 +1,84 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="PlanBee: organize eventos, tarefas e orçamento em um só lugar."
-    />
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Visualize e acompanhe os eventos cadastrados no PlanBee.">
+
     <title>PlanBee | Meus Eventos</title>
-    <link rel="stylesheet" href="../css/global.css" />
-    <link rel="stylesheet" href="../css/themes.css" />
-    <link rel="stylesheet" href="../css/modals.css" />
-    <link rel="stylesheet" href="../css/eventos.css" />
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/themes.css">
+    <link rel="stylesheet" href="../css/modals.css">
+    <link rel="stylesheet" href="../css/eventos.css">
+
     <script src="https://unpkg.com/lucide@latest" defer></script>
     <script src="../js/storage.js" defer></script>
     <script src="../js/main.js" defer></script>
     <script src="../js/modals.js" defer></script>
     <script src="../js/eventos.js" defer></script>
-  </head>
-  <body class="app-layout">
+</head>
+
+<body class="app-layout">
+
     <div class="app-shell">
-      <aside class="sidebar" id="sidebar"></aside>
 
-      <div class="app-main">
-        <header class="topbar" id="header"></header>
+        <aside class="sidebar" id="sidebar"></aside>
 
-        <main class="main-content" id="conteudo-principal">
-          <h1>Meus Eventos</h1>
+        <div class="app-main">
 
-          <section aria-labelledby="eventos-descricao">
-            <h2 id="eventos-descricao">Seus eventos</h2>
-            <p>Cadastre e acompanhe eventos estudantis e comunitários.</p>
-            <button type="button" disabled>
-              + Novo evento (em desenvolvimento)
-            </button>
-          </section>
+            <header class="topbar" id="header"></header>
 
-          <section aria-labelledby="lista-eventos">
-            <h2 id="lista-eventos">Lista de eventos</h2>
+            <main class="main-content" id="conteudo-principal">
 
-            <div id="lista-de-eventos">
-              <p>Os eventos cadastrados aparecerão aqui.</p>
-            </div>
-          </section>
-        </main>
-      </div>
+                <section class="eventos-intro" aria-labelledby="titulo-eventos">
+                    <div>
+                        <p class="eventos-eyebrow">ORGANIZAÇÃO</p>
+                        <h1 id="titulo-eventos">Meus Eventos</h1>
+                        <p class="eventos-descricao">
+                            Visualize e acompanhe os eventos que você está organizando.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="eventos-section" aria-labelledby="titulo-lista-eventos">
+                    <div class="eventos-section-heading">
+                        <div>
+                            <h2 id="titulo-lista-eventos">Todos os eventos</h2>
+                            <p id="quantidade-eventos">Carregando eventos...</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="eventos-lista"
+                        id="lista-de-eventos"
+                        aria-live="polite"
+                    ></div>
+
+                    <div class="eventos-vazio" id="estado-sem-eventos" hidden>
+                        <i data-lucide="calendar-days" aria-hidden="true"></i>
+                        <h3>Nenhum evento por aqui ainda</h3>
+                        <p>
+                            Quando você cadastrar um evento, ele aparecerá nesta área.
+                        </p>
+                    </div>
+                </section>
+
+                <!--
+                    Próximas implementações:
+                    - Cadastro e edição de eventos.
+                    - Exclusão de eventos com confirmação.
+                    - Busca e filtros da lista.
+                -->
+
+            </main>
+
+        </div>
+
     </div>
 
     <footer class="footer" id="footer"></footer>
-  </body>
+
+</body>
 </html>
