@@ -170,3 +170,55 @@ if (paginaAtual && linkAtivo) {
 if (typeof lucide !== "undefined") {
 	lucide.createIcons();
 }
+
+// Aplicação das configurações do usuário (tema, cor, nome e foto)
+// Requer storage.js carregado na página.
+
+function aplicarPreferencias() {
+	if (
+		typeof obterConfiguracoes !== "function" ||
+		typeof obterNomeExibicao !== "function"
+	) {
+		return;
+	}
+
+	const { tema, cor, foto } = obterConfiguracoes();
+	const nome = obterNomeExibicao();
+	const raiz = document.documentElement;
+
+	raiz.dataset.tema = tema;
+
+	if (cor && cor !== "amarelo") {
+		raiz.dataset.cor = cor;
+	} else {
+		delete raiz.dataset.cor;
+	}
+
+	document
+		.querySelectorAll("#nome-usuario, .profile-button span")
+		.forEach((el) => (el.textContent = nome));
+
+	const saudacao = document.querySelector("#saudacao-usuario");
+	if (saudacao) saudacao.textContent = `Olá, ${nome}!`;
+
+	const avatar = document.querySelector(".avatar");
+
+	if (avatar && foto) {
+		const img = document.createElement("img");
+		img.src = foto;
+		img.alt = "";
+		img.style.cssText = "width:100%;height:100%;border-radius:50%;object-fit:cover";
+		avatar.replaceChildren(img);
+	}
+}
+
+// Roda depois de todos os scripts da página (os scripts defer já executaram),
+// então o nome de exibição das Configurações prevalece sobre o do cadastro.
+document.addEventListener("DOMContentLoaded", aplicarPreferencias);
+
+// Atualiza ao vivo quando as configurações mudam em outra aba
+window.addEventListener("storage", (e) => {
+	if (typeof STORAGE_KEYS !== "undefined" && e.key === STORAGE_KEYS.CONFIGURACOES) {
+		aplicarPreferencias();
+	}
+});
