@@ -18,6 +18,13 @@
     --espacamento: 16px;
     --raio-borda: 16px;
     --sombra: 0 5px 8px #00000026;
+
+    /* Layout global */
+
+    --largura-maxima-layout: 1720px;
+
+    --margem-horizontal: max(2%,
+            calc((100% - var(--largura-maxima-layout)) / 2));
 }
 
 /* Reset CSS */
@@ -67,8 +74,11 @@ img {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+
     gap: var(--espacamento);
-    padding: var(--espacamento);
+
+    padding-block: var(--espacamento);
+    padding-inline: var(--margem-horizontal);
 }
 
 .app-shell {
@@ -328,11 +338,9 @@ img {
 
     padding: 12px 24px;
 
-    background: linear-gradient(
-        90deg,
-        var(--cor-primaria),
-        var(--cor-secundaria) 9%
-    );
+    background: linear-gradient(90deg,
+            var(--cor-primaria),
+            var(--cor-secundaria) 9%);
 
     color: var(--cor-branca);
     border-radius: var(--raio-borda);
@@ -401,6 +409,9 @@ img {
         --largura-sidebar: 190px;
     }
 
+    .app-layout {
+        padding-inline: var(--espacamento);
+    }
     .breadcrumb span {
         display: none;
     }
