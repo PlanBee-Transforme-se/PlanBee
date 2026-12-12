@@ -407,6 +407,10 @@ img {
 @media (max-width: 900px) {
     :root {
         --largura-sidebar: 190px;
+
+        .app-layout {
+            padding-inline: var(--espacamento);
+        }
     }
 
     .breadcrumb span {
