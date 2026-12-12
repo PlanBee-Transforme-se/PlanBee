@@ -6,7 +6,7 @@
 .dashboard-content {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--espacamento);
 }
 
 
@@ -283,15 +283,18 @@
 
     width: 68%;
     height: 68%;
+    padding: 0 8px;
 
     background-color: var(--cor-secundaria);
     border-radius: 50%;
 
     text-align: center;
+    box-sizing: border-box;
 }
 
 .budget-chart__center strong {
-    font-size: 19px;
+    font-size: clamp(14px, 1.6vw, 19px);
+    line-height: 1.1;
     white-space: nowrap;
 }
 
@@ -576,6 +579,9 @@
     display: block;
 }
 
+.tasks-panel .empty-state {
+    color: var(--cor-texto);
+}
 
 /* ========================================
    RESPONSIVIDADE
