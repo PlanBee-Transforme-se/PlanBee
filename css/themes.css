@@ -1,1 +1,289 @@
-/* Variáveis e estilos dos temas claro, escuro e automático. */
+/* Preferências visuais das páginas logadas. A Home pública mantém sua identidade. */
+
+.app-layout {
+    --superficie: #ffffff;
+    --superficie-2: #f4f6fa;
+    --texto-suave: #5b6577;
+    --borda-suave: #d3dae5;
+    --destaque-fundo: #fff1cf;
+    --texto-sobre-primaria: #111c32;
+    --acento-legivel: #805d00;
+    --acento-no-escuro: #ffc329;
+    --cor-perigo: #b91c1c;
+    --fundo-perigo: #fee2e2;
+    --cor-foco: #365fa3;
+    --banner-fundo: #fff4dc;
+    --status-fundo: #e5e7eb;
+    --status-texto: #454c59;
+    --status-andamento-fundo: #ffe9a9;
+    --status-andamento-texto: #805d00;
+    --status-concluido-fundo: #d9e7fa;
+    --status-concluido-texto: #35567e;
+    color-scheme: light;
+}
+
+/* Cor de destaque e texto contrastante são configurados separadamente. */
+:root[data-cor="azul"] .app-layout {
+    --cor-primaria: #1e3f7a;
+    --texto-sobre-primaria: #ffffff;
+    --acento-legivel: #1e3f7a;
+    --acento-no-escuro: #aac8ff;
+}
+
+:root[data-cor="lilas"] .app-layout {
+    --cor-primaria: #b794f6;
+    --acento-legivel: #71499c;
+    --acento-no-escuro: #b794f6;
+}
+
+:root[data-cor="verde"] .app-layout {
+    --cor-primaria: #7ec96f;
+    --acento-legivel: #2d6b27;
+    --acento-no-escuro: #7ec96f;
+}
+
+:root[data-cor="rosa"] .app-layout {
+    --cor-primaria: #ff7a9c;
+    --acento-legivel: #a82c50;
+    --acento-no-escuro: #ff7a9c;
+}
+
+:root[data-tema="escuro"] .app-layout {
+    --fundo-global: linear-gradient(180deg, #0b1220, #1b2236);
+    --cor-texto: #e8ecf4;
+    --superficie: #18233b;
+    --superficie-2: #22304d;
+    --texto-suave: #b7c1d4;
+    --borda-suave: #53647f;
+    --destaque-fundo: #2b3350;
+    --acento-legivel: var(--acento-no-escuro);
+    --cor-perigo: #ff9b9b;
+    --fundo-perigo: #472b38;
+    --cor-foco: #a9c7ff;
+    --banner-fundo: #22304d;
+    --status-fundo: #35425a;
+    --status-texto: #e8ecf4;
+    --status-andamento-fundo: #483d20;
+    --status-andamento-texto: #ffdc80;
+    --status-concluido-fundo: #203d5d;
+    --status-concluido-texto: #b9d9ff;
+    color-scheme: dark;
+}
+
+/* Automático acompanha o sistema, inclusive se ele mudar com a página aberta. */
+@media (prefers-color-scheme: dark) {
+    :root[data-tema="automatico"] .app-layout {
+        --fundo-global: linear-gradient(180deg, #0b1220, #1b2236);
+        --cor-texto: #e8ecf4;
+        --superficie: #18233b;
+        --superficie-2: #22304d;
+        --texto-suave: #b7c1d4;
+        --borda-suave: #53647f;
+        --destaque-fundo: #2b3350;
+        --acento-legivel: var(--acento-no-escuro);
+        --cor-perigo: #ff9b9b;
+        --fundo-perigo: #472b38;
+        --cor-foco: #a9c7ff;
+        --banner-fundo: #22304d;
+        --status-fundo: #35425a;
+        --status-texto: #e8ecf4;
+        --status-andamento-fundo: #483d20;
+        --status-andamento-texto: #ffdc80;
+        --status-concluido-fundo: #203d5d;
+        --status-concluido-texto: #b9d9ff;
+        color-scheme: dark;
+    }
+}
+
+/* Cabeçalho, navegação e elementos reutilizados. */
+.app-layout .card,
+.app-layout .search-box {
+    background-color: var(--superficie);
+    color: var(--cor-texto);
+}
+
+.app-layout .search-box input {
+    color: var(--cor-texto);
+}
+
+.app-layout input::placeholder,
+.app-layout textarea::placeholder {
+    color: var(--texto-suave);
+    opacity: 1;
+}
+
+.app-layout .keyboard-shortcut {
+    background-color: var(--superficie-2);
+    color: var(--texto-suave);
+}
+
+.app-layout .nav-link:hover,
+.app-layout .nav-link[aria-current="page"],
+.app-layout .btn-primary,
+.app-layout .avatar,
+.app-layout .evento-btn-salvar {
+    color: var(--texto-sobre-primaria);
+}
+
+.app-layout .notification-button,
+.app-layout .breadcrumb svg,
+.app-layout .budget-panel .dashboard-panel__header h2 svg {
+    color: var(--acento-no-escuro);
+}
+
+.app-layout .avatar {
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.app-layout .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.app-layout :is(button, a, input, select, textarea):focus-visible {
+    outline: 3px solid var(--cor-foco);
+    outline-offset: 3px;
+}
+
+/* Dashboard: superfícies, títulos e etiquetas permanecem legíveis em cada tema. */
+.app-layout .dashboard-hero {
+    background-color: var(--banner-fundo);
+}
+
+.app-layout .dashboard-hero__content h1 {
+    color: var(--cor-texto);
+}
+
+.app-layout .stat-card,
+.app-layout .tasks-panel,
+.app-layout .event-card {
+    background-color: var(--superficie);
+}
+
+.app-layout .stat-card p,
+.app-layout .event-card__date {
+    color: var(--texto-suave);
+}
+
+.app-layout .budget-panel select {
+    background-color: var(--superficie);
+    color: var(--cor-texto);
+}
+
+.app-layout .event-card__status,
+.app-layout .evento-card__status {
+    background-color: var(--status-fundo);
+    color: var(--status-texto);
+}
+
+.app-layout .event-card__status--em-andamento,
+.app-layout .evento-card__status--em-andamento {
+    background-color: var(--status-andamento-fundo);
+    color: var(--status-andamento-texto);
+}
+
+.app-layout .event-card__status--concluido,
+.app-layout .evento-card__status--concluido {
+    background-color: var(--status-concluido-fundo);
+    color: var(--status-concluido-texto);
+}
+
+.app-layout .btn-criar-evento {
+    background-color: var(--superficie-2);
+    border-color: var(--borda-suave);
+}
+
+.app-layout .btn-criar-evento:hover {
+    background-color: var(--destaque-fundo);
+}
+
+/* Eventos: cards, filtros, detalhes e os três diálogos usam a mesma paleta. */
+.app-layout .eventos-intro {
+    background: linear-gradient(110deg, var(--banner-fundo), var(--destaque-fundo));
+}
+
+.app-layout :is(.evento-indicador, .evento-card, .eventos-vazio,
+    .evento-modal, .evento-card__dropdown, .eventos-busca,
+    .eventos-filtros select, .evento-btn-cancelar,
+    .eventos-paginacao__botoes button) {
+    background-color: var(--superficie);
+    border-color: var(--borda-suave);
+}
+
+.app-layout :is(.eventos-intro h1, .eventos-descricao, .eventos-intro__icone,
+    .evento-indicador__conteudo strong, .eventos-section-heading h2,
+    .evento-card__titulo, .evento-card__menu, .evento-card__acoes button,
+    .eventos-vazio h3, .evento-modal, .evento-btn-fechar, .evento-btn-cancelar,
+    .evento-detalhes__item dd, .eventos-busca input, .eventos-filtros select,
+    .eventos-paginacao__botoes button) {
+    color: var(--cor-texto);
+}
+
+.app-layout #btn-fechar-modal {
+    color: var(--cor-texto);
+}
+
+.app-layout :is(.evento-indicador__conteudo p, .eventos-section-heading p,
+    .evento-card__detalhe, .eventos-vazio p, .evento-modal__cabecalho p,
+    .evento-detalhes__descricao p, .evento-detalhes__item dt,
+    .evento-exclusao__aviso, .evento-card--novo__descricao,
+    .eventos-busca svg, .eventos-paginacao) {
+    color: var(--texto-suave);
+}
+
+.app-layout :is(.evento-card__acoes, .evento-modal__cabecalho, .evento-modal__acoes) {
+    border-color: var(--borda-suave);
+}
+
+.app-layout .evento-form :is(input, select, textarea) {
+    background-color: var(--superficie-2);
+    border-color: var(--borda-suave);
+    color: var(--cor-texto);
+}
+
+.app-layout :is(.evento-detalhes__descricao, .evento-detalhes__item),
+.app-layout .evento-card.evento-card--novo {
+    background-color: var(--superficie-2);
+    color: var(--cor-texto);
+}
+
+.app-layout .evento-card--novo__icone {
+    background-color: var(--superficie);
+}
+
+.app-layout .evento-card__acoes button:not(:disabled):hover,
+.app-layout .evento-card__menu:not(:disabled):hover,
+.app-layout .evento-btn-fechar:hover,
+.app-layout #btn-fechar-modal:hover,
+.app-layout .evento-btn-cancelar:hover,
+.app-layout .evento-card--novo:hover,
+.app-layout .eventos-paginacao__botoes button:hover:not(:disabled) {
+    background-color: var(--destaque-fundo);
+}
+
+.app-layout .eventos-paginacao__botoes button[aria-current="page"],
+.app-layout .eventos-paginacao__botoes button[aria-current="page"]:hover {
+    background-color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+    color: var(--texto-sobre-primaria);
+}
+
+.app-layout .eventos-busca:focus-within {
+    outline: 2px solid var(--cor-foco);
+    border-color: var(--cor-foco);
+}
+
+.app-layout .evento-card__dropdown button {
+    color: var(--cor-perigo);
+}
+
+.app-layout .evento-card__dropdown button:hover {
+    background-color: var(--fundo-perigo);
+}
+
+.app-layout :is(.evento-form, .eventos-filtros) :is(input, select, textarea):focus-visible {
+    outline: 3px solid var(--cor-foco);
+    outline-offset: 3px;
+}
