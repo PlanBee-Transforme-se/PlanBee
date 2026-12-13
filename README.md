@@ -1,5 +1,69 @@
-# PlanBee
+# 🐝 PlanBee
+
+**Planejamento, colaboração e controle em um só lugar.**
+
 Grupo 1 - Projeto 23: Evento em Equipe
+
+## 📖 Sobre o projeto
+
+O PlanBee é uma plataforma web desenvolvida para facilitar o planejamento, a organização e o gerenciamento de eventos, centralizando informações, tarefas, responsabilidades e recursos financeiros em um único ambiente.
+
+O projeto nasceu da necessidade de simplificar a organização de eventos, reduzindo a dependência de planilhas, anotações e diferentes ferramentas que dificultam o acompanhamento das atividades.
+
+Com uma interface intuitiva, responsiva e personalizável, o PlanBee busca proporcionar uma experiência mais prática e organizada, desde a criação de um evento até a sua conclusão.
+
+## 🎯 Objetivos
+
+- Centralizar as informações dos eventos.
+- Facilitar a organização de tarefas, prazos e responsabilidades.
+- Auxiliar no planejamento e controle financeiro.
+- Proporcionar uma visão geral do andamento dos eventos.
+- Incentivar a organização e a colaboração em equipe.
+- Oferecer uma experiência de utilização simples e intuitiva.
+
+## 🚀 Funcionalidades
+
+- **Home:** apresentação da plataforma, cadastro, login e consulta de planos.
+- **Dashboard:** visualização de indicadores, orçamento, próximas tarefas e eventos cadastrados.
+- **Eventos:** criação, edição, visualização, duplicação, exclusão, busca e filtragem de eventos.
+- **Planejamento (em desenvolvimento):** organização de tarefas, prazos, prioridades e responsáveis.
+- **Orçamento (em desenvolvimento):** acompanhamento de despesas e controle financeiro dos eventos.
+- **Configurações:** personalização do perfil, temas, cores, planos e preferências da conta.
+
+## 💻 Tecnologias utilizadas
+
+- HTML5 — estruturação das páginas.
+- CSS3 — estilização, responsividade e padronização visual.
+- JavaScript — interatividade, funcionalidades e manipulação de dados.
+- LocalStorage — persistência demonstrativa dos dados.
+- Lucide Icons — biblioteca de ícones.
+- Figma — prototipação e identidade visual.
+- Git e GitHub — versionamento e colaboração.
+- GitHub Pages — publicação da aplicação.
+
+## ⚙️ Desenvolvimento
+
+O projeto foi desenvolvido com uma arquitetura modular, utilizando componentes compartilhados, armazenamento centralizado e padrões de código para garantir a integração entre as páginas.
+
+O versionamento foi organizado por meio de branches de funcionalidades, Pull Requests, revisões de código e testes de integração.
+
+## 🌐 Acesse o projeto
+
+[Conheça o PlanBee](https://planbee-transforme-se.github.io/PlanBee/)
+
+## 📚 Contexto educacional
+
+O PlanBee é um projeto educacional desenvolvido durante a formação do Instituto PROA, pelo Grupo 1 — Projeto 23: Evento em Equipe.
+
+O projeto tem como finalidade aplicar conhecimentos de desenvolvimento web, experiência do usuário, metodologias ágeis, versionamento e trabalho em equipe na construção de uma solução funcional.
+
+A versão atual possui caráter demonstrativo, utilizando armazenamento local, sem integração com servidores, autenticação real ou sistemas de pagamento.
+
+**PlanBee — Grandes eventos começam com um bom planejamento.**
+
+---
+
+# Documentação técnica
 
 ## Armazenamento de dados
 
