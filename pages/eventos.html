@@ -1,84 +1,450 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Visualize e acompanhe os eventos cadastrados no PlanBee.">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Visualize e acompanhe os eventos cadastrados no PlanBee."
+    />
 
     <title>PlanBee | Meus Eventos</title>
 
-    <link rel="stylesheet" href="../css/global.css">
-    <link rel="stylesheet" href="../css/themes.css">
-    <link rel="stylesheet" href="../css/modals.css">
-    <link rel="stylesheet" href="../css/eventos.css">
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/themes.css" />
+    <link rel="stylesheet" href="../css/modals.css" />
+    <link rel="stylesheet" href="../css/eventos.css" />
 
     <script src="https://unpkg.com/lucide@latest" defer></script>
     <script src="../js/storage.js" defer></script>
     <script src="../js/main.js" defer></script>
     <script src="../js/modals.js" defer></script>
     <script src="../js/eventos.js" defer></script>
-</head>
+  </head>
 
-<body class="app-layout">
-
+  <body class="app-layout">
     <div class="app-shell">
+      <aside class="sidebar" id="sidebar"></aside>
 
-        <aside class="sidebar" id="sidebar"></aside>
+      <div class="app-main">
+        <header class="topbar" id="header"></header>
 
-        <div class="app-main">
+        <main class="main-content" id="conteudo-principal">
+          <!-- Banner da página -->
+          <section class="eventos-intro" aria-labelledby="titulo-eventos">
+            <div class="eventos-intro__texto">
+              <h1 id="titulo-eventos">Meus Eventos</h1>
 
-            <header class="topbar" id="header"></header>
+              <p class="eventos-descricao">
+                Gerencie todos os seus eventos em um só lugar, acompanhe o
+                andamento e organize os próximos passos.
+              </p>
+            </div>
 
-            <main class="main-content" id="conteudo-principal">
+            <div class="eventos-intro__icone" aria-hidden="true">
+              <i data-lucide="calendar-check"></i>
+            </div>
 
-                <section class="eventos-intro" aria-labelledby="titulo-eventos">
-                    <div>
-                        <p class="eventos-eyebrow">ORGANIZAÇÃO</p>
-                        <h1 id="titulo-eventos">Meus Eventos</h1>
-                        <p class="eventos-descricao">
-                            Visualize e acompanhe os eventos que você está organizando.
-                        </p>
-                    </div>
-                </section>
+            <button class="eventos-btn-novo" id="btn-novo-evento" type="button">
+              <i data-lucide="plus" aria-hidden="true"></i>
+              Novo Evento
+            </button>
+          </section>
 
-                <section class="eventos-section" aria-labelledby="titulo-lista-eventos">
-                    <div class="eventos-section-heading">
-                        <div>
-                            <h2 id="titulo-lista-eventos">Todos os eventos</h2>
-                            <p id="quantidade-eventos">Carregando eventos...</p>
-                        </div>
-                    </div>
+          <!-- Indicadores de eventos -->
+          <section class="eventos-indicadores" aria-label="Resumo dos eventos">
+            <article class="evento-indicador">
+              <div class="evento-indicador__icone indicador-total">
+                <i data-lucide="calendar-days" aria-hidden="true"></i>
+              </div>
 
-                    <div
-                        class="eventos-lista"
-                        id="lista-de-eventos"
-                        aria-live="polite"
-                    ></div>
+              <div class="evento-indicador__conteudo">
+                <strong id="total-eventos">0</strong>
+                <p>Total de eventos</p>
+              </div>
+            </article>
 
-                    <div class="eventos-vazio" id="estado-sem-eventos" hidden>
-                        <i data-lucide="calendar-days" aria-hidden="true"></i>
-                        <h3>Nenhum evento por aqui ainda</h3>
-                        <p>
-                            Quando você cadastrar um evento, ele aparecerá nesta área.
-                        </p>
-                    </div>
-                </section>
+            <article class="evento-indicador">
+              <div class="evento-indicador__icone indicador-andamento">
+                <i data-lucide="circle-play" aria-hidden="true"></i>
+              </div>
 
-                <!--
-                    Próximas implementações:
-                    - Cadastro e edição de eventos.
-                    - Exclusão de eventos com confirmação.
-                    - Busca e filtros da lista.
-                -->
+              <div class="evento-indicador__conteudo">
+                <strong id="eventos-andamento">0</strong>
+                <p>Em andamento</p>
+              </div>
+            </article>
 
-            </main>
+            <article class="evento-indicador">
+              <div class="evento-indicador__icone indicador-concluidos">
+                <i data-lucide="square-check" aria-hidden="true"></i>
+              </div>
 
-        </div>
+              <div class="evento-indicador__conteudo">
+                <strong id="eventos-concluidos">0</strong>
+                <p>Concluídos</p>
+              </div>
+            </article>
+          </section>
 
+          <section
+            class="eventos-section"
+            aria-labelledby="titulo-lista-eventos"
+          >
+            <div class="eventos-section-heading">
+              <div>
+                <h2 id="titulo-lista-eventos">Todos os eventos</h2>
+                <p id="quantidade-eventos">Carregando eventos...</p>
+              </div>
+            </div>
+
+            <!-- Busca e filtros de eventos -->
+
+            <div class="eventos-filtros">
+              <div class="eventos-busca">
+                <i data-lucide="search" aria-hidden="true"></i>
+
+                <input
+                  type="search"
+                  id="busca-eventos"
+                  placeholder="Buscar evento por nome, local ou contato..."
+                  aria-label="Buscar eventos"
+                />
+              </div>
+
+              <select id="filtro-status" aria-label="Filtrar por status">
+                <option value="todos">Status: Todos</option>
+                <option value="planejando">Planejando</option>
+                <option value="em-andamento">Em andamento</option>
+                <option value="concluido">Concluído</option>
+              </select>
+
+              <select id="filtro-categoria" aria-label="Filtrar por categoria">
+                <option value="todas">Categoria: Todas</option>
+                <option value="academico">Acadêmico</option>
+                <option value="social">Social</option>
+                <option value="corporativo">Corporativo</option>
+                <option value="cultural">Cultural</option>
+                <option value="outro">Outro</option>
+              </select>
+
+              <select id="filtro-periodo" aria-label="Filtrar por período">
+                <option value="todos">Período: Todos</option>
+                <option value="hoje">Hoje</option>
+                <option value="proximos-7">Próximos 7 dias</option>
+                <option value="proximos-30">Próximos 30 dias</option>
+                <option value="passados">Eventos passados</option>
+              </select>
+            </div>
+
+            <div
+              class="eventos-lista"
+              id="lista-de-eventos"
+              aria-live="polite"
+            ></div>
+
+            <div class="eventos-vazio" id="estado-sem-eventos" hidden>
+              <i data-lucide="calendar-days" aria-hidden="true"></i>
+              <h3>Nenhum evento por aqui ainda</h3>
+              <p>Quando você cadastrar um evento, ele aparecerá nesta área.</p>
+            </div>
+
+            <!-- Estado vazio dos filtros -->
+
+            <div class="eventos-vazio" id="estado-sem-resultados" hidden>
+              <i data-lucide="search-x" aria-hidden="true"></i>
+
+              <h3>Nenhum evento encontrado</h3>
+
+              <p>Tente alterar a busca ou os filtros selecionados.</p>
+
+              <button
+                type="button"
+                class="evento-btn-cancelar"
+                id="btn-limpar-filtros"
+              >
+                Limpar filtros
+              </button>
+            </div>
+
+            <!-- Paginação de eventos -->
+
+            <nav
+              class="eventos-paginacao"
+              id="eventos-paginacao"
+              aria-label="Paginação dos eventos"
+              hidden
+            >
+              <p id="paginacao-info"></p>
+
+              <div
+                class="eventos-paginacao__botoes"
+                id="paginacao-botoes"
+              ></div>
+            </nav>
+          </section>
+        </main>
+      </div>
     </div>
 
     <footer class="footer" id="footer"></footer>
 
-</body>
+    <!-- Modal de cadastro de eventos -->
+
+    <dialog
+      class="evento-modal"
+      id="modal-evento"
+      aria-labelledby="titulo-modal-evento"
+    >
+      <header class="evento-modal__cabecalho">
+        <div>
+          <h2 id="titulo-modal-evento">Novo Evento</h2>
+          <p>Preencha as informações do seu evento.</p>
+        </div>
+
+        <button
+          type="button"
+          id="btn-fechar-modal"
+          aria-label="Fechar formulário"
+        >
+          <i data-lucide="x"></i>
+        </button>
+      </header>
+
+      <form id="form-evento" class="evento-form">
+        <label>
+          Nome do evento *
+          <input
+            type="text"
+            name="nome"
+            placeholder="Nome do evento"
+            maxlength="100"
+            required
+          />
+        </label>
+
+        <label>
+          Descrição
+          <textarea
+            name="descricao"
+            rows="3"
+            placeholder="Descreva seu evento..."
+          ></textarea>
+        </label>
+
+        <div class="evento-form__linha">
+          <label>
+            Data do evento *
+            <input type="date" name="data" required />
+          </label>
+
+          <label>
+            Categoria
+            <select name="categoria">
+              <option value="academico">Acadêmico</option>
+              <option value="social">Social</option>
+              <option value="corporativo">Corporativo</option>
+              <option value="cultural">Cultural</option>
+              <option value="outro">Outro</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="evento-form__linha">
+          <label>
+            Local
+            <input type="text" name="local" placeholder="Local do evento" />
+          </label>
+
+          <label>
+            Contato
+            <input type="text" name="contato" placeholder="Nome ou contato" />
+          </label>
+        </div>
+
+        <div class="evento-form__linha">
+          <label>
+            Convidados
+            <input type="number" name="convidados" min="0" step="1" value="0" />
+          </label>
+
+          <label>
+            Orçamento previsto (R$)
+            <input
+              type="number"
+              name="orcamento"
+              min="0"
+              step="0.01"
+              value="0"
+            />
+          </label>
+        </div>
+
+        <label>
+          Status
+          <select name="status">
+            <option value="planejando">Planejando</option>
+            <option value="em-andamento">Em andamento</option>
+            <option value="concluido">Concluído</option>
+          </select>
+        </label>
+
+        <div class="evento-modal__acoes">
+          <button
+            type="button"
+            class="evento-btn-cancelar"
+            id="btn-cancelar-evento"
+          >
+            Cancelar
+          </button>
+
+          <button type="submit" class="evento-btn-salvar">Criar evento</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Modal de visualização do evento -->
+
+    <dialog
+      class="evento-modal"
+      id="modal-detalhes-evento"
+      aria-labelledby="detalhes-nome"
+    >
+      <header class="evento-modal__cabecalho">
+        <div>
+          <h2 id="detalhes-nome">Detalhes do evento</h2>
+          <p>Informações do evento selecionado.</p>
+        </div>
+
+        <button
+          type="button"
+          class="evento-btn-fechar"
+          id="btn-fechar-detalhes"
+          aria-label="Fechar detalhes"
+        >
+          <i data-lucide="x"></i>
+        </button>
+      </header>
+
+      <div class="evento-detalhes__status">
+        <span>Status do evento</span>
+        <span id="detalhes-status" class="evento-card__status"></span>
+      </div>
+
+      <div class="evento-detalhes__descricao">
+        <h3>Descrição</h3>
+        <p id="detalhes-descricao"></p>
+      </div>
+
+      <dl class="evento-detalhes__lista">
+        <div class="evento-detalhes__item">
+          <dt>
+            <i data-lucide="calendar"></i>
+            Data
+          </dt>
+          <dd id="detalhes-data"></dd>
+        </div>
+
+        <div class="evento-detalhes__item">
+          <dt>
+            <i data-lucide="tag"></i>
+            Categoria
+          </dt>
+          <dd id="detalhes-categoria"></dd>
+        </div>
+
+        <div class="evento-detalhes__item">
+          <dt>
+            <i data-lucide="map-pin"></i>
+            Local
+          </dt>
+          <dd id="detalhes-local"></dd>
+        </div>
+
+        <div class="evento-detalhes__item">
+          <dt>
+            <i data-lucide="contact"></i>
+            Contato
+          </dt>
+          <dd id="detalhes-contato"></dd>
+        </div>
+
+        <div class="evento-detalhes__item">
+          <dt>
+            <i data-lucide="users"></i>
+            Convidados
+          </dt>
+          <dd id="detalhes-convidados"></dd>
+        </div>
+
+        <div class="evento-detalhes__item">
+          <dt>
+            <i data-lucide="wallet"></i>
+            Orçamento previsto
+          </dt>
+          <dd id="detalhes-orcamento"></dd>
+        </div>
+      </dl>
+
+      <div class="evento-modal__acoes">
+        <button
+          type="button"
+          class="evento-btn-cancelar"
+          id="btn-cancelar-detalhes"
+        >
+          Fechar
+        </button>
+
+        <button
+          type="button"
+          class="evento-btn-salvar"
+          id="btn-editar-detalhes"
+        >
+          Editar evento
+        </button>
+      </div>
+    </dialog>
+
+    <!-- Modal de confirmação de exclusão -->
+
+    <dialog
+      class="evento-modal evento-modal--exclusao"
+      id="modal-excluir-evento"
+      aria-labelledby="titulo-excluir-evento"
+    >
+      <div class="evento-exclusao__icone">
+        <i data-lucide="trash-2" aria-hidden="true"></i>
+      </div>
+
+      <h2 id="titulo-excluir-evento">Excluir evento?</h2>
+
+      <p>
+        Você tem certeza de que deseja excluir
+        <strong id="nome-evento-exclusao"></strong>?
+      </p>
+
+      <p class="evento-exclusao__aviso">
+        As tarefas e despesas vinculadas também serão excluídas. Esta ação não
+        poderá ser desfeita.
+      </p>
+
+      <div class="evento-modal__acoes">
+        <button
+          type="button"
+          class="evento-btn-cancelar"
+          id="btn-cancelar-exclusao"
+        >
+          Cancelar
+        </button>
+
+        <button
+          type="button"
+          class="evento-btn-excluir"
+          id="btn-confirmar-exclusao"
+        >
+          Excluir evento
+        </button>
+      </div>
+    </dialog>
+  </body>
 </html>
