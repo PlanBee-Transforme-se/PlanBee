@@ -176,6 +176,7 @@ if (typeof lucide !== "undefined") {
 
 function aplicarPreferencias() {
 	if (
+		!document.body.classList.contains("app-layout") ||
 		typeof obterConfiguracoes !== "function" ||
 		typeof obterNomeExibicao !== "function"
 	) {
@@ -203,22 +204,62 @@ function aplicarPreferencias() {
 
 	const avatar = document.querySelector(".avatar");
 
-	if (avatar && foto) {
-		const img = document.createElement("img");
-		img.src = foto;
-		img.alt = "";
-		img.style.cssText = "width:100%;height:100%;border-radius:50%;object-fit:cover";
-		avatar.replaceChildren(img);
+	if (avatar) {
+		const inicial = Array.from(nome.trim())[0]?.toUpperCase() || "U";
+		avatar.replaceChildren();
+		if (foto) {
+			const img = document.createElement("img");
+			img.src = foto;
+			img.alt = "";
+			img.style.cssText = "width:100%;height:100%;border-radius:50%;object-fit:cover";
+			img.addEventListener("error", () => {
+				if (img.parentNode === avatar) avatar.textContent = inicial;
+			});
+			avatar.appendChild(img);
+		} else {
+			avatar.textContent = inicial;
+		}
 	}
 }
 
 // Roda depois de todos os scripts da página (os scripts defer já executaram),
 // então o nome de exibição das Configurações prevalece sobre o do cadastro.
-document.addEventListener("DOMContentLoaded", aplicarPreferencias);
+if (document.readyState === "loading") {
+	document.addEventListener("DOMContentLoaded", aplicarPreferencias);
+} else {
+	aplicarPreferencias();
+}
 
-// Atualiza ao vivo quando as configurações mudam em outra aba
+// Uma página aberta com a conta anterior não deve operar sobre a nova sessão.
+const usuarioDaInterface = typeof obterUsuarioDaSessao === "function"
+	? obterUsuarioDaSessao()
+	: null;
+
+function conferirSessaoDaInterface() {
+	if (!document.body.classList.contains("app-layout") || !usuarioDaInterface) {
+		return true;
+	}
+	if (obterUsuarioDaSessao()?.id !== usuarioDaInterface.id) {
+		window.location.replace("../index.html");
+		return false;
+	}
+	return true;
+}
+
+// Atualiza ao vivo a personalização, incluindo a remoção de foto.
 window.addEventListener("storage", (e) => {
-	if (typeof STORAGE_KEYS !== "undefined" && e.key === STORAGE_KEYS.CONFIGURACOES) {
+	if (typeof STORAGE_KEYS === "undefined") return;
+	if (e.key === null || [
+		STORAGE_KEYS.CONFIGURACOES,
+		STORAGE_KEYS.SESSAO,
+		STORAGE_KEYS.USUARIOS
+	].includes(e.key)) {
+		if (!conferirSessaoDaInterface()) return;
 		aplicarPreferencias();
 	}
+});
+
+// Confere também páginas restauradas pelo botão Voltar do navegador.
+window.addEventListener("pageshow", (e) => {
+	if (e.persisted && conferirSessaoDaInterface()) aplicarPreferencias();
 });

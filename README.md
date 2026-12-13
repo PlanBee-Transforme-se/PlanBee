@@ -144,3 +144,71 @@ Status: pendente, pago.
 - Filtrar os eventos pelo ID do usuário logado.
 - Filtrar tarefas e despesas pelo ID do evento.
 - Não armazenar senhas reais.
+
+## Configurações por conta
+
+As preferências são acessadas por `obterConfiguracoes()` e
+`salvarConfiguracoes(configuracoes, usuarioIdEsperado)`. O segundo argumento
+impede que uma página aberta com uma conta grave alterações depois que a sessão
+for trocada em outra aba.
+
+A chave `STORAGE_KEYS.CONFIGURACOES` guarda um repositório por usuário:
+
+```js
+{
+    versao: 2,
+    usuarios: {
+        "usuario-01": {
+            nome: "", // vazio usa o nome do cadastro
+            foto: null,
+            tema: "claro", // claro, escuro ou automatico
+            cor: "amarelo", // amarelo, azul, lilas, verde ou rosa
+            notificacoes: { tarefas: true, orcamento: true, novidades: false },
+            privacidade: { perfilVisivel: true, dadosUso: false },
+            seguranca: { doisFatores: false },
+            renovacao: null
+        }
+    }
+}
+```
+
+O formato antigo guardava uma única configuração sem identificar seu dono.
+Esses valores são preservados em `legado` na primeira gravação, mas não são
+aplicados automaticamente a nenhuma conta. Cada usuário deve escolher novamente
+suas preferências. Cadastros, eventos, tarefas e despesas mantêm o formato anterior.
+
+Plano e período continuam no cadastro do usuário. `obterConfiguracoes()` inclui
+esses valores na leitura; a alteração deve usar
+`alterarPlanoUsuario(plano, periodo, usuarioIdEsperado)`. O catálogo de preços
+da Home e de Configurações é compartilhado em `js/planos.js`.
+
+Outros helpers da conta:
+
+- `obterUsuarioDaSessao(usuarioIdEsperado)`: retorna a conta da sessão ou `null`.
+- `obterDadosExportacao(usuarioIdEsperado)`: reúne somente os dados da conta atual,
+  sem sessão ou senhas. Tarefas e despesas são selecionadas pelos IDs dos eventos.
+- `excluirContaUsuario(usuarioIdEsperado)`: exclui somente a conta atual e seus
+  registros vinculados, preservando outras contas.
+
+Gravações retornam `false` quando não podem ser concluídas. Operações que alteram
+várias chaves tentam restaurar os valores originais em caso de falha; o
+`localStorage` não oferece transações entre chaves ou abas.
+
+### Escopo demonstrativo
+
+Login, formulário de senha e seleção de planos são demonstrativos. Não há cobrança,
+validação de senha, envio de e-mails, verificação em duas etapas ou compartilhamento
+real entre equipes. Preferências de notificações e privacidade ficam salvas para
+a demonstração. A escolha de plano não limita nem remove eventos nesta versão.
+
+### Testes de armazenamento
+
+Com Node.js instalado, execute na raiz do repositório:
+
+```bash
+node --test tests/storage.test.cjs
+```
+
+Os testes usam dados fictícios e armazenamento em memória. Cobrem isolamento entre
+contas, exportação, exclusão, migração das preferências, planos, troca de sessão,
+dados inválidos e falhas de gravação.
