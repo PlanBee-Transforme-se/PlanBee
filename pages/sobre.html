@@ -6,6 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="PlanBee: organize eventos, tarefas e orçamento em um só lugar.">
   <title>PlanBee | Sobre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/themes.css">
   <link rel="stylesheet" href="../css/modals.css">
@@ -14,6 +17,7 @@
   <script src="../js/storage.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/modals.js" defer></script>
+  <script src="../js/sobre.js" defer></script>
 </head>
 
 <body class="app-layout">
@@ -29,9 +33,68 @@
       <header class="topbar" id="header"></header>
 
       <!-- Conteúdo específico da página -->
-      <main class="main-content" id="conteudo-principal">
-        <h1>Sobre</h1>
-        <!-- Apresentação do PlanBee e da equipe conforme o Figma. -->
+      <main class="main-content sobre" id="conteudo-principal">
+
+        <!-- Apresentação do PlanBee -->
+        <section class="sobre-hero" aria-labelledby="sobre-titulo">
+          <span class="sobre-etiqueta">Conheça o PlanBee</span>
+          <h1 id="sobre-titulo">
+            Grandes eventos começam com um
+            <span>bom planejamento.</span>
+          </h1>
+          <p class="sobre-descricao">
+            Uma plataforma criada para simplificar a organização de eventos,
+            conectando pessoas, tarefas e recursos em um único ambiente.
+          </p>
+          <div class="sobre-institucional">
+            <p><strong>Projeto Integrador — Instituto PROA</strong></p>
+            <p>Transforme-se • Serasa Experian</p>
+            <p>Grupo 1 — SP19 2026 | Evento em Equipe</p>
+          </div>
+        </section>
+
+        <div class="sobre-linha">
+
+          <!-- Equipe (carrossel) -->
+          <section class="sobre-card sobre-equipe" aria-labelledby="titulo-equipe">
+            <h2 id="titulo-equipe">Quem ergueu essa colmeia?</h2>
+
+            <div class="carrossel" role="group" aria-roledescription="carrossel" aria-label="Integrantes da equipe">
+              <button class="car-btn" id="car-ant" type="button" aria-label="Integrante anterior">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+
+              <ul class="car-faixa" id="equipe-faixa"></ul>
+
+              <button class="car-btn" id="car-prox" type="button" aria-label="Próximo integrante">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="car-pontos" id="car-pontos"></div>
+          </section>
+
+          <!-- ODS (aparecem um de cada vez) -->
+          <section class="sobre-card sobre-ods" aria-labelledby="titulo-ods">
+            <h2 id="titulo-ods">Projeto alinhado aos ODS:</h2>
+            <p class="ods-descricao">Educação, parcerias e organização de iniciativas que contribuem para comunidades mais sustentáveis.</p>
+
+            <div class="ods-colmeia" id="ods-colmeia">
+              <img class="ods ods-4" src="../assets/images/ODS_4.png" alt="ODS 4: Educação de qualidade">
+              <img class="ods ods-17" src="../assets/images/ODS_17.png"
+                alt="ODS 17: Parcerias para a implementação dos objetivos">
+              <img class="ods ods-11" src="../assets/images/ODS_11.png" alt="ODS 11: Cidades e comunidades sustentáveis">
+            </div>
+          </section>
+
+        </div>
+
       </main>
 
     </div>

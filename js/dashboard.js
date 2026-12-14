@@ -68,11 +68,13 @@ if (!sessao || !sessao.usuarioId) {
 
     const eventosArmazenados = buscarDados(STORAGE_KEYS.EVENTOS, []);
 
-    const tarefasArmazenadas = buscarDados(STORAGE_KEYS.TAREFAS, []);
+    const tarefasArmazenadas = lerListaDoArmazenamento(STORAGE_KEYS.TAREFAS)
+      .filter((tarefa) => tarefa && typeof tarefa === "object")
+      .map((tarefa) => ({ ...tarefa, status: normalizarStatusTarefa(tarefa.status) }));
 
     // Filtrar somente os eventos do usuário logado
 
-    const eventosUsuario = eventosArmazenados.filter((evento) => {
+    let eventosUsuario = eventosArmazenados.filter((evento) => {
       return evento.usuarioId === usuarioLogado.id;
     });
 
@@ -100,13 +102,13 @@ if (!sessao || !sessao.usuarioId) {
 
     // Recuperar os IDs dos eventos encontrados
 
-    const idsEventosUsuario = eventosUsuario.map((evento) => {
+    let idsEventosUsuario = eventosUsuario.map((evento) => {
       return evento.id;
     });
 
     // Filtrar as tarefas pertencentes aos eventos do usuário
 
-    const tarefasUsuario = tarefasArmazenadas.filter((tarefa) => {
+    let tarefasUsuario = tarefasArmazenadas.filter((tarefa) => {
       return idsEventosUsuario.includes(tarefa.eventoId);
     });
 
@@ -126,7 +128,7 @@ if (!sessao || !sessao.usuarioId) {
 
     // Filtrar despesas dos eventos do usuário logado
 
-    const despesasUsuario = despesasArmazenadas.filter((despesa) => {
+    let despesasUsuario = despesasArmazenadas.filter((despesa) => {
       return idsEventosUsuario.includes(despesa.eventoId);
     });
 
@@ -204,7 +206,7 @@ if (!sessao || !sessao.usuarioId) {
     // CALCULAR ORÇAMENTO GERAL
     // ==============================
 
-    const orcamentoGeral = calcularOrcamento(eventosUsuario, despesasUsuario);
+    let orcamentoGeral = calcularOrcamento(eventosUsuario, despesasUsuario);
 
     const { totalOrcamento, percentualDisponivel } = orcamentoGeral;
     // ==============================
@@ -423,7 +425,7 @@ if (!sessao || !sessao.usuarioId) {
 
         checkbox.addEventListener("change", () => {
           if (checkbox.checked) {
-            concluirTarefa(tarefa.id);
+            if (!concluirTarefa(tarefa.id)) checkbox.checked = false;
           }
         });
 
@@ -469,55 +471,32 @@ if (!sessao || !sessao.usuarioId) {
     // ==============================
 
     function concluirTarefa(tarefaId) {
-      // Buscar todas as tarefas armazenadas
+      try {
+        // Confere os dados atuais, inclusive se outra aba removeu o evento.
+        const tarefaSelecionada = lerListaDoArmazenamento(STORAGE_KEYS.TAREFAS)
+          .find((tarefa) => tarefa?.id === tarefaId &&
+            obterEventoDaConta(tarefa.eventoId, usuarioLogado.id));
+        if (!tarefaSelecionada) throw new Error("Tarefa indisponível.");
 
-      const todasTarefas = buscarDados(STORAGE_KEYS.TAREFAS, []);
-
-      // Encontrar a tarefa do usuário logado
-
-      const tarefaSelecionada = todasTarefas.find((tarefa) => {
-        return (
-          tarefa.id === tarefaId && idsEventosUsuario.includes(tarefa.eventoId)
+        const salvo = alterarRegistrosDoEvento(
+          STORAGE_KEYS.TAREFAS,
+          tarefaSelecionada.eventoId,
+          usuarioLogado.id,
+          (tarefas) => {
+            if (!tarefas.some((tarefa) => tarefa.id === tarefaId)) {
+              throw new Error("Tarefa não encontrada.");
+            }
+            return tarefas.map((tarefa) => tarefa.id === tarefaId
+              ? { ...tarefa, status: "concluido" } : tarefa);
+          },
         );
-      });
-
-      // Verificar se a tarefa existe
-
-      if (!tarefaSelecionada) {
-        return;
+        if (!salvo) throw new Error("A alteração não foi salva.");
+        atualizarPainel();
+        return true;
+      } catch {
+        alert("Não foi possível concluir a tarefa. Verifique se o evento ainda existe e tente novamente.");
+        return false;
       }
-
-      // Alterar o status da tarefa
-
-      tarefaSelecionada.status = "concluido";
-
-      // Salvar todas as tarefas atualizadas
-
-      salvarDados(STORAGE_KEYS.TAREFAS, todasTarefas);
-
-      // Recuperar as tarefas do usuário
-
-      const tarefasAtualizadas = todasTarefas.filter((tarefa) => {
-        return idsEventosUsuario.includes(tarefa.eventoId);
-      });
-
-      // Contar tarefas pendentes
-
-      const pendentesAtualizadas = tarefasAtualizadas.filter((tarefa) => {
-        return tarefa.status === "pendente";
-      });
-
-      // Atualizar o indicador
-
-      if (totalTarefasPendentes) {
-        totalTarefasPendentes.textContent = String(
-          pendentesAtualizadas.length,
-        ).padStart(2, "0");
-      }
-
-      // Atualizar a lista de próximas tarefas
-
-      renderizarProximasTarefas(obterProximasTarefas(tarefasAtualizadas));
     }
 
     // Renderizar as tarefas ao carregar a página
@@ -671,5 +650,67 @@ if (!sessao || !sessao.usuarioId) {
     // Renderizar os eventos do usuário logado
 
     renderizarMeusEventos(eventosUsuario);
+
+    // Mantém o painel alinhado a Planejamento, Orçamento e Eventos abertos
+    // em outras abas, preservando a seleção do resumo financeiro.
+    function atualizarPainel() {
+      if (!obterUsuarioDaSessao(usuarioLogado.id)) {
+        window.location.replace("../index.html");
+        return;
+      }
+      try {
+        const eventos = lerListaDoArmazenamento(STORAGE_KEYS.EVENTOS);
+        const tarefas = lerListaDoArmazenamento(STORAGE_KEYS.TAREFAS);
+        const despesas = lerListaDoArmazenamento(STORAGE_KEYS.DESPESAS);
+        eventosUsuario = eventos.filter((evento) => evento?.usuarioId === usuarioLogado.id);
+        idsEventosUsuario = eventosUsuario.map((evento) => evento.id);
+        tarefasUsuario = tarefas.filter((tarefa) => idsEventosUsuario.includes(tarefa?.eventoId))
+          .map((tarefa) => ({ ...tarefa, status: normalizarStatusTarefa(tarefa.status) }));
+        despesasUsuario = despesas.filter((despesa) => idsEventosUsuario.includes(despesa?.eventoId));
+        orcamentoGeral = calcularOrcamento(eventosUsuario, despesasUsuario);
+
+        if (totalEventos) totalEventos.textContent = String(eventosUsuario.length).padStart(2, "0");
+        if (totalTarefasPendentes) {
+          totalTarefasPendentes.textContent = String(tarefasUsuario.filter(
+            (tarefa) => tarefa.status === "pendente",
+          ).length).padStart(2, "0");
+        }
+        if (orcamentoPrevisto) orcamentoPrevisto.textContent = formatarMoeda(orcamentoGeral.totalOrcamento);
+        if (orcamentoDisponivel) orcamentoDisponivel.textContent = `${Math.round(orcamentoGeral.percentualDisponivel)}%`;
+
+        let selecionado = filtroOrcamento?.value || "todos";
+        if (!idsEventosUsuario.includes(selecionado)) selecionado = "todos";
+        if (filtroOrcamento) {
+          const todos = document.createElement("option");
+          todos.value = "todos";
+          todos.textContent = "Todos os eventos";
+          filtroOrcamento.replaceChildren(todos);
+          eventosUsuario.forEach((evento) => {
+            const opcao = document.createElement("option");
+            opcao.value = evento.id;
+            opcao.textContent = evento.nome;
+            filtroOrcamento.appendChild(opcao);
+          });
+          filtroOrcamento.value = selecionado;
+        }
+        atualizarResumoOrcamento(selecionado === "todos" ? orcamentoGeral : calcularOrcamento(
+          eventosUsuario.filter((evento) => evento.id === selecionado),
+          despesasUsuario.filter((despesa) => despesa.eventoId === selecionado),
+        ));
+        renderizarProximasTarefas(obterProximasTarefas(tarefasUsuario));
+        renderizarMeusEventos(eventosUsuario);
+      } catch {
+        alert("Não foi possível atualizar o painel. Verifique os dados salvos e tente novamente.");
+      }
+    }
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === null || [STORAGE_KEYS.EVENTOS, STORAGE_KEYS.TAREFAS, STORAGE_KEYS.DESPESAS].includes(event.key)) {
+        atualizarPainel();
+      }
+    });
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) atualizarPainel();
+    });
   }
 }

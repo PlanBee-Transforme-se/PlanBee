@@ -5,22 +5,10 @@
 // ==============================
 
 function obterUsuarioLogado() {
-  const sessao = buscarDados(STORAGE_KEYS.SESSAO, null);
-
-  if (!sessao || !sessao.usuarioId) {
-    window.location.href = "../index.html";
-    return null;
-  }
-
-  const usuarios = buscarDados(STORAGE_KEYS.USUARIOS, []);
-
-  const usuario = usuarios.find((item) => {
-    return item.id === sessao.usuarioId;
-  });
+  const usuario = obterUsuarioDaSessao();
 
   if (!usuario) {
-    removerDados(STORAGE_KEYS.SESSAO);
-    window.location.href = "../index.html";
+    window.location.replace("../index.html");
     return null;
   }
 
@@ -179,11 +167,7 @@ if (usuarioLogado) {
   // ==============================
 
   function buscarEventoDoUsuario(id) {
-    const todosEventos = buscarDados(STORAGE_KEYS.EVENTOS, []);
-
-    return todosEventos.find((evento) => {
-      return evento.id === id && evento.usuarioId === usuarioLogado.id;
-    });
+    return obterEventoDaConta(id, usuarioLogado.id);
   }
 
   // ==============================
@@ -996,80 +980,13 @@ if (usuarioLogado) {
   // ==============================
 
   function excluirEvento(id) {
-    const evento = buscarEventoDoUsuario(id);
-
-    if (!evento) {
-      alert("Evento não encontrado.");
-
-      return;
-    }
-
-    const todosEventos = buscarDados(STORAGE_KEYS.EVENTOS, []);
-
-    const todasTarefas = buscarDados(STORAGE_KEYS.TAREFAS, []);
-
-    const todasDespesas = buscarDados(STORAGE_KEYS.DESPESAS, []);
-
-    // Preservar todos os outros eventos
-
-    const eventosAtualizados = todosEventos.filter(
-      (item) => item.id !== id || item.usuarioId !== usuarioLogado.id,
-    );
-
-    // Remover somente tarefas do evento excluído
-
-    const tarefasAtualizadas = todasTarefas.filter(
-      (tarefa) => tarefa.eventoId !== id,
-    );
-
-    // Remover somente despesas do evento excluído
-
-    const despesasAtualizadas = todasDespesas.filter(
-      (despesa) => despesa.eventoId !== id,
-    );
-
-    // Guardar estado anterior para tentativa de recuperação
-
-    const backups = [
-      [STORAGE_KEYS.EVENTOS, todosEventos],
-      [STORAGE_KEYS.TAREFAS, todasTarefas],
-      [STORAGE_KEYS.DESPESAS, todasDespesas],
-    ];
-
-    const chavesAlteradas = [];
-
-    try {
-      salvarDados(STORAGE_KEYS.TAREFAS, tarefasAtualizadas);
-
-      chavesAlteradas.push(STORAGE_KEYS.TAREFAS);
-
-      salvarDados(STORAGE_KEYS.DESPESAS, despesasAtualizadas);
-
-      chavesAlteradas.push(STORAGE_KEYS.DESPESAS);
-
-      salvarDados(STORAGE_KEYS.EVENTOS, eventosAtualizados);
-
-      chavesAlteradas.push(STORAGE_KEYS.EVENTOS);
-    } catch (erro) {
-      console.error("Erro ao excluir evento:", erro);
-
-      // Tentar restaurar os dados em caso de falha
-
-      for (const [chave, dados] of backups) {
-        if (!chavesAlteradas.includes(chave)) continue;
-
-        try {
-          salvarDados(chave, dados);
-        } catch (erroRestauracao) {
-          console.error("Erro ao restaurar dados:", erroRestauracao);
-        }
-      }
-
+    // A mesma operação usada pelo storage inclui tarefas, despesas e lembretes,
+    // valida novamente a conta e tenta restaurar as chaves se algo falhar.
+    if (!excluirEventoDaConta(id, usuarioLogado.id)) {
       alert(
         "Não foi possível concluir a exclusão. " +
-          "Verifique os dados antes de tentar novamente.",
+          "Verifique se o evento ainda existe e tente novamente.",
       );
-
       return;
     }
 
@@ -1139,6 +1056,11 @@ if (usuarioLogado) {
   formEvento.addEventListener("submit", (event) => {
     event.preventDefault();
 
+    if (!obterUsuarioDaSessao(usuarioLogado.id)) {
+      window.location.replace("../index.html");
+      return;
+    }
+
     const dados = new FormData(formEvento);
 
     const nome = dados.get("nome").trim();
@@ -1169,44 +1091,23 @@ if (usuarioLogado) {
       orcamento: Number(dados.get("orcamento")),
     };
 
-    const todosEventos = buscarDados(STORAGE_KEYS.EVENTOS, []);
-
-    if (eventoEmEdicao !== null) {
-      // Atualizar evento existente
-
-      const indice = todosEventos.findIndex((evento) => {
-        return (
-          evento.id === eventoEmEdicao && evento.usuarioId === usuarioLogado.id
-        );
-      });
-
-      if (indice === -1) {
-        alert("Evento não encontrado.");
-
-        return;
-      }
-
-      todosEventos[indice] = {
-        ...todosEventos[indice],
-
-        ...dadosEvento,
-      };
-    } else {
-      // Cadastrar novo evento
-
-      const novoEvento = {
-        id: gerarId(),
-
-        usuarioId: usuarioLogado.id,
-
-        ...dadosEvento,
-      };
-
-      todosEventos.push(novoEvento);
+    if (!Number.isFinite(dadosEvento.orcamento) || dadosEvento.orcamento < 0 ||
+        !Number.isSafeInteger(dadosEvento.convidados) || dadosEvento.convidados < 0) {
+      alert("Informe um orçamento válido e uma quantidade inteira de convidados.");
+      return;
     }
 
     try {
-      salvarDados(STORAGE_KEYS.EVENTOS, todosEventos);
+      if (eventoEmEdicao !== null) {
+        // Mantém os limites por categoria configurados em Orçamento.
+        const salvo = alterarEventoDaConta(eventoEmEdicao, usuarioLogado.id,
+          (eventoAtual) => ({ ...eventoAtual, ...dadosEvento }));
+        if (!salvo) throw new Error("O evento não pôde ser atualizado.");
+      } else {
+        const todosEventos = lerListaDoArmazenamento(STORAGE_KEYS.EVENTOS);
+        const novoEvento = { id: gerarId(), usuarioId: usuarioLogado.id, ...dadosEvento };
+        salvarDados(STORAGE_KEYS.EVENTOS, [...todosEventos, novoEvento]);
+      }
     } catch (erro) {
       console.error("Erro ao salvar evento:", erro);
 

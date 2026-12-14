@@ -8,6 +8,7 @@ const STORAGE_KEYS = Object.freeze({
     EVENTOS: "planbee_eventos",
     TAREFAS: "planbee_tarefas",
     DESPESAS: "planbee_despesas",
+    LEMBRETES: "planbee_lembretes",
     CONFIGURACOES: "planbee_configuracoes"
 });
 
@@ -79,6 +80,100 @@ function obterUsuarioDaSessao(usuarioIdEsperado = null) {
 
 function objetoDeConfiguracaoValido(valor) {
     return valor !== null && typeof valor === "object" && !Array.isArray(valor);
+}
+
+// Compatibilidade com as tarefas criadas na primeira versão do Planejamento.
+// A leitura não regrava dados; as páginas usam o status canônico ao salvar.
+function normalizarStatusTarefa(status) {
+    if (status === "fazer") return "pendente";
+    if (status === "andamento") return "em-andamento";
+    return ["pendente", "em-andamento", "concluido"].includes(status)
+        ? status : "pendente";
+}
+
+function lerEventoDaConta(eventoId, usuarioIdEsperado = null) {
+    const usuario = obterUsuarioDaSessao(usuarioIdEsperado);
+    if (!usuario || typeof eventoId !== "string" || !eventoId.trim()) {
+        throw new Error("A sessão ou o evento não está disponível.");
+    }
+    const eventos = lerListaDoArmazenamento(STORAGE_KEYS.EVENTOS);
+    const encontrados = eventos.filter((evento) => evento?.id === eventoId);
+    if (encontrados.length !== 1 || encontrados[0].usuarioId !== usuario.id) {
+        throw new Error("O evento não pertence à conta atual ou possui um ID duplicado.");
+    }
+    return { usuario, eventos, evento: encontrados[0] };
+}
+
+function obterEventoDaConta(eventoId, usuarioIdEsperado = null) {
+    try {
+        return lerEventoDaConta(eventoId, usuarioIdEsperado).evento;
+    } catch {
+        return null;
+    }
+}
+
+// O callback recebe apenas registros do evento validado. Erros e dados inválidos
+// interrompem a operação, sem transformar uma coleção corrompida em lista vazia.
+function alterarRegistrosDoEvento(chave, eventoId, usuarioIdEsperado, atualizar) {
+    const permitidas = [STORAGE_KEYS.TAREFAS, STORAGE_KEYS.DESPESAS, STORAGE_KEYS.LEMBRETES];
+    if (!permitidas.includes(chave) || typeof atualizar !== "function") return false;
+    try {
+        lerEventoDaConta(eventoId, usuarioIdEsperado);
+        const todos = lerListaDoArmazenamento(chave);
+        const doEvento = todos.filter((registro) => registro?.eventoId === eventoId);
+        const outros = todos.filter((registro) => registro?.eventoId !== eventoId);
+        const atualizados = atualizar(JSON.parse(JSON.stringify(doEvento)));
+        if (!Array.isArray(atualizados)) return false;
+        const ids = new Set(outros.map((registro) => registro?.id));
+        for (const registro of atualizados) {
+            if (!objetoDeConfiguracaoValido(registro) ||
+                typeof registro.id !== "string" || !registro.id.trim() ||
+                registro.eventoId !== eventoId || ids.has(registro.id)) {
+                return false;
+            }
+            ids.add(registro.id);
+        }
+        // Reconfere a conta e a existência do evento antes da gravação.
+        lerEventoDaConta(eventoId, usuarioIdEsperado);
+        salvarDados(chave, [...outros, ...atualizados]);
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+function alterarEventoDaConta(eventoId, usuarioIdEsperado, atualizar) {
+    if (typeof atualizar !== "function") return false;
+    try {
+        const { usuario, eventos, evento } = lerEventoDaConta(eventoId, usuarioIdEsperado);
+        const atualizado = atualizar(JSON.parse(JSON.stringify(evento)));
+        if (!objetoDeConfiguracaoValido(atualizado) ||
+            atualizado.id !== eventoId || atualizado.usuarioId !== usuario.id) {
+            return false;
+        }
+        lerEventoDaConta(eventoId, usuarioIdEsperado);
+        salvarDados(STORAGE_KEYS.EVENTOS, eventos.map((item) => item?.id === eventoId ? atualizado : item));
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+function excluirEventoDaConta(eventoId, usuarioIdEsperado = null) {
+    try {
+        const { eventos } = lerEventoDaConta(eventoId, usuarioIdEsperado);
+        const tarefas = lerListaDoArmazenamento(STORAGE_KEYS.TAREFAS);
+        const despesas = lerListaDoArmazenamento(STORAGE_KEYS.DESPESAS);
+        const lembretes = lerListaDoArmazenamento(STORAGE_KEYS.LEMBRETES);
+        return salvarAlteracoesDaConta([
+            [STORAGE_KEYS.EVENTOS, eventos.filter((evento) => evento?.id !== eventoId)],
+            [STORAGE_KEYS.TAREFAS, tarefas.filter((tarefa) => tarefa?.eventoId !== eventoId)],
+            [STORAGE_KEYS.DESPESAS, despesas.filter((despesa) => despesa?.eventoId !== eventoId)],
+            [STORAGE_KEYS.LEMBRETES, lembretes.filter((lembrete) => lembrete?.eventoId !== eventoId)]
+        ]);
+    } catch {
+        return false;
+    }
 }
 
 function lerRepositorioConfiguracoes() {
@@ -230,19 +325,20 @@ function obterRegistrosDaConta(usuario) {
     const eventos = lerListaDoArmazenamento(STORAGE_KEYS.EVENTOS);
     const tarefas = lerListaDoArmazenamento(STORAGE_KEYS.TAREFAS);
     const despesas = lerListaDoArmazenamento(STORAGE_KEYS.DESPESAS);
+    const lembretes = lerListaDoArmazenamento(STORAGE_KEYS.LEMBRETES);
     const eventosDoUsuario = eventos.filter((evento) => evento?.usuarioId === usuario.id);
     const ids = new Set(eventosDoUsuario.map((evento) => evento.id).filter(Boolean));
     if (eventos.some((evento) => evento?.usuarioId !== usuario.id && ids.has(evento?.id))) {
         throw new Error("Há eventos de contas diferentes com o mesmo identificador.");
     }
-    return { eventos, tarefas, despesas, eventosDoUsuario, ids };
+    return { eventos, tarefas, despesas, lembretes, eventosDoUsuario, ids };
 }
 
 function obterDadosExportacao(usuarioIdEsperado = null) {
     try {
         const usuario = obterUsuarioDaSessao(usuarioIdEsperado);
         if (!usuario) return null;
-        const { eventosDoUsuario, tarefas, despesas, ids } = obterRegistrosDaConta(usuario);
+        const { eventosDoUsuario, tarefas, despesas, lembretes, ids } = obterRegistrosDaConta(usuario);
         // Não exportar silenciosamente configurações padrão por cima de dados inválidos.
         lerRepositorioConfiguracoes();
         const configuracoes = obterConfiguracoes();
@@ -256,6 +352,7 @@ function obterDadosExportacao(usuarioIdEsperado = null) {
             eventos: eventosDoUsuario,
             tarefas: tarefas.filter((tarefa) => ids.has(tarefa?.eventoId)),
             despesas: despesas.filter((despesa) => ids.has(despesa?.eventoId)),
+            lembretes: lembretes.filter((lembrete) => ids.has(lembrete?.eventoId)),
             configuracoes
         };
     } catch {
@@ -268,7 +365,7 @@ function excluirContaUsuario(usuarioIdEsperado = null) {
         const usuario = obterUsuarioDaSessao(usuarioIdEsperado);
         if (!usuario) return false;
         const usuarios = lerListaDoArmazenamento(STORAGE_KEYS.USUARIOS);
-        const { eventos, tarefas, despesas, ids } = obterRegistrosDaConta(usuario);
+        const { eventos, tarefas, despesas, lembretes, ids } = obterRegistrosDaConta(usuario);
         const repositorio = lerRepositorioConfiguracoes();
         delete repositorio.usuarios[usuario.id];
         return salvarAlteracoesDaConta([
@@ -276,6 +373,7 @@ function excluirContaUsuario(usuarioIdEsperado = null) {
             [STORAGE_KEYS.EVENTOS, eventos.filter((evento) => evento?.usuarioId !== usuario.id)],
             [STORAGE_KEYS.TAREFAS, tarefas.filter((tarefa) => !ids.has(tarefa?.eventoId))],
             [STORAGE_KEYS.DESPESAS, despesas.filter((despesa) => !ids.has(despesa?.eventoId))],
+            [STORAGE_KEYS.LEMBRETES, lembretes.filter((lembrete) => !ids.has(lembrete?.eventoId))],
             [STORAGE_KEYS.USUARIOS, usuarios.filter((item) => item?.id !== usuario.id)],
             [STORAGE_KEYS.SESSAO, null]
         ]);
