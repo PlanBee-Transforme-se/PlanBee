@@ -12,6 +12,12 @@
     <link rel="stylesheet" href="css/themes.css" />
     <link rel="stylesheet" href="css/modals.css" />
     <link rel="stylesheet" href="css/home.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
     <script src="https://unpkg.com/lucide@latest" defer></script>
     <script src="js/storage.js" defer></script>
     <script src="js/main.js" defer></script>
@@ -39,7 +45,15 @@
             <button type="button" id="btn-planos">Planos</button>
           </li>
           <li>
-            <a href="#sobre">Sobre</a>
+            <button
+              type="button"
+              id="btn-sobre"
+              aria-haspopup="dialog"
+              aria-controls="modal-sobre"
+              aria-expanded="false"
+            >
+              Sobre
+            </button>
           </li>
         </ul>
       </nav>
@@ -597,6 +611,97 @@
             </button>
           </article>
         </div>
+      </div>
+    </dialog>
+
+    <!-- Modal Sobre -->
+    <dialog
+      class="auth-modal sobre-modal"
+      id="modal-sobre"
+      aria-labelledby="titulo-sobre"
+    >
+      <button
+        type="button"
+        class="auth-fechar sobre-fechar"
+        id="fechar-sobre"
+        aria-label="Fechar janela Sobre"
+        autofocus
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="m6 6 12 12M6 18 18 6" />
+        </svg>
+      </button>
+
+      <div class="sobre-container" tabindex="0" role="region" aria-label="Conteúdo sobre o PlanBee">
+        <section class="sobre-card sobre-topo" aria-labelledby="titulo-sobre">
+          <p class="sobre-etiqueta">Conheça o PlanBee</p>
+          <h2 id="titulo-sobre" class="sobre-titulo-principal">
+            Grandes eventos começam com um <span>bom planejamento.</span>
+          </h2>
+          <p class="sobre-descricao">
+            Uma plataforma criada para simplificar a organização de eventos,
+            conectando pessoas, tarefas e recursos em um único ambiente.
+          </p>
+
+          <div class="sobre-colunas">
+            <div class="sobre-institucional">
+              <p><strong>Projeto Integrador — Instituto PROA</strong></p>
+              <p>Transforme-se • Serasa Experian</p>
+              <p>Grupo 1 — SP19 2026 | Evento em Equipe</p>
+            </div>
+
+            <div class="sobre-ods">
+              <img class="sobre-mascote" src="assets/images/mascotehero.png" alt=""
+                width="589" height="399" loading="lazy" decoding="async" />
+              <h3>Projeto alinhado aos ODS:</h3>
+              <div class="ods-lista">
+                <img src="assets/images/ODS_4.png" alt="ODS 4: Educação de qualidade"
+                  class="ods-hexagono" width="1438" height="1392" loading="lazy" decoding="async" />
+                <img src="assets/images/ODS_17.png" alt="ODS 17: Parcerias para a implementação dos objetivos"
+                  class="ods-hexagono ods-deslocado" width="1438" height="1392" loading="lazy" decoding="async" />
+                <img src="assets/images/ODS_11.png" alt="ODS 11: Cidades e comunidades sustentáveis"
+                  class="ods-hexagono" width="1438" height="1392" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sobre-card sobre-equipe" aria-labelledby="titulo-equipe-sobre">
+          <h2 id="titulo-equipe-sobre">Quem ergueu essa colmeia?</h2>
+          <div class="equipe-lista">
+            <article class="membro-card">
+              <img class="membro-foto" src="assets/images/thallya.png" alt="Thallya Bianka"
+                width="1824" height="1753" loading="lazy" decoding="async" />
+              <h3>Thallya Bianka</h3>
+              <p>Product Owner, UI/UX e Dev</p>
+            </article>
+            <article class="membro-card">
+              <img class="membro-foto" src="assets/images/victor.png" alt="Victor Barros"
+                width="1825" height="1753" loading="lazy" decoding="async" />
+              <h3>Victor Barros</h3>
+              <p>Scrum Master, UI/UX e Dev</p>
+            </article>
+            <article class="membro-card">
+              <img class="membro-foto" src="assets/images/ryan.png" alt="Ryan Angelo"
+                width="1824" height="1753" loading="lazy" decoding="async" />
+              <h3>Ryan Angelo</h3>
+              <p>Tech Lead, UI/UX e Dev</p>
+            </article>
+            <article class="membro-card">
+              <img class="membro-foto" src="assets/images/isabelle.png" alt="Isabelle Souza"
+                width="1826" height="1753" loading="lazy" decoding="async" />
+              <h3>Isabelle Souza</h3>
+              <p>Dev</p>
+            </article>
+            <article class="membro-card">
+              <img class="membro-foto" src="assets/images/alana.png" alt="Alana Rocha"
+                width="1825" height="1753" loading="lazy" decoding="async" />
+              <h3>Alana Rocha</h3>
+              <p>Dev</p>
+            </article>
+          </div>
+        </section>
       </div>
     </dialog>
   </body>
