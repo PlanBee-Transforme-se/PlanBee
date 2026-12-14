@@ -273,3 +273,41 @@ if (formCadastro) {
     modalLogin.showModal();
   });
 }
+
+// ==============================
+// MODAL SOBRE
+// ==============================
+
+const modalSobre = document.querySelector("#modal-sobre");
+const btnSobre = document.querySelector("#btn-sobre");
+const fecharSobre = document.querySelector("#fechar-sobre");
+
+if (modalSobre && btnSobre && fecharSobre) {
+  // Link "Início" (sublinhado quando nenhuma janela está aberta)
+  const linkInicio = document.querySelector('.home-nav a[aria-current="page"]');
+
+  btnSobre.addEventListener("click", () => {
+    modalSobre.showModal();
+
+    // Como no protótipo: "Sobre" fica sublinhado e "Início" não
+    btnSobre.setAttribute("aria-current", "true");
+    linkInicio?.removeAttribute("aria-current");
+  });
+
+  fecharSobre.addEventListener("click", () => {
+    modalSobre.close();
+  });
+
+  // Fecha o modal se o usuário clicar fora dos dois cartões (no backdrop)
+  modalSobre.addEventListener("click", (event) => {
+    if (event.target === modalSobre) {
+      modalSobre.close();
+    }
+  });
+
+  // O evento "close" também dispara ao fechar com a tecla Esc
+  modalSobre.addEventListener("close", () => {
+    btnSobre.removeAttribute("aria-current");
+    linkInicio?.setAttribute("aria-current", "page");
+  });
+}
