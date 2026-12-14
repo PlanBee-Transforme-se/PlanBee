@@ -6,6 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="PlanBee: organize eventos, tarefas e orçamento em um só lugar.">
   <title>PlanBee | Planejamento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/themes.css">
   <link rel="stylesheet" href="../css/modals.css">
@@ -17,7 +20,7 @@
   <script src="../js/planejamento.js" defer></script>
 </head>
 
-  <body class="app-layout">
+  <body class="app-layout planejamento-page">
 
     <!-- Menu lateral -->
     <div class="app-shell">
@@ -29,20 +32,99 @@
         <!-- Cabeçalho -->
         <header class="topbar" id="header"></header>
 
-        <main class="main-content" id="conteudo-principal">
-          <h1>Planejamento</h1>
-          <section aria-labelledby="evento-selecionado">
-            <h2 id="evento-selecionado">Evento selecionado</h2>
-            <p>Selecione um evento para visualizar o planejamento.</p>
+        <main class="main-content plan" id="conteudo-principal">
+
+          <section class="plan-banner">
+            <div>
+              <h1>Planejamento</h1>
+              <p>Organize as tarefas, responsáveis e prazos do seu evento.</p>
+            </div>
+            <span class="icone-bn"><i data-lucide="calendar-clock"></i></span>
           </section>
 
-          <section aria-labelledby="quadro-tarefas">
-            <h2 id="quadro-tarefas">Tarefas e responsáveis</h2>
-            <button type="button" disabled>+ Nova tarefa (em desenvolvimento)</button>
-            <div id="lista-de-tarefas">
-              <p>As tarefas, os responsáveis e os status aparecerão aqui.</p>
+          <section class="card plan-erro" id="plan-erro" role="alert" hidden>
+            <h2>Não foi possível carregar o planejamento</h2>
+            <p>Ocorreu um problema ao acessar os dados deste navegador. Tente carregar novamente.</p>
+            <button class="btn-primary" type="button" id="btn-recarregar">Tentar novamente</button>
+          </section>
+
+          <!-- Sem eventos -->
+          <section class="card plan-vazio" id="vazio" hidden>
+            <h2>Nenhum evento para planejar ainda</h2>
+            <p>Crie um evento em Meus Eventos para organizar suas tarefas, prazos e lembretes.</p>
+            <div class="plan-vazio-acoes">
+              <a class="btn-primary" href="eventos.html">Ir para Eventos</a>
             </div>
           </section>
+
+          <div class="plan-conteudo" id="plan-conteudo" hidden>
+
+            <div class="plan-topo">
+              <!-- Evento selecionado -->
+              <article class="card plan-evento">
+                <span class="icone-ev"><i data-lucide="calendar-days"></i></span>
+                <div class="plan-evento-info">
+                  <label for="sel-evento" class="plan-rotulo">Evento selecionado</label>
+                  <select id="sel-evento"></select>
+                </div>
+                <ul class="chips" id="chips"></ul>
+              </article>
+
+              <!-- Lembretes -->
+              <article class="card plan-lembretes">
+                <h2>Lembretes</h2>
+                <div class="lemb-grade">
+                  <div class="lemb">
+                    <p class="lemb-dia" id="lemb-dia"></p>
+                    <ul id="lemb-lista"></ul>
+                    <button class="btn-primary" type="button" id="btn-lembrete" disabled>Criar lembrete</button>
+                  </div>
+                  <div class="cal">
+                    <div class="cal-topo">
+                      <strong id="cal-titulo"></strong>
+                      <span>
+                        <button type="button" id="cal-ant" aria-label="Mês anterior"><i data-lucide="chevron-left"></i></button>
+                        <button type="button" id="cal-prox" aria-label="Próximo mês"><i data-lucide="chevron-right"></i></button>
+                      </span>
+                    </div>
+                    <div class="cal-grade" id="cal-grade"></div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Equipe e marco -->
+              <article class="card plan-equipe">
+                <div>
+                  <h2><i data-lucide="user-round"></i>Equipe</h2>
+                  <div class="equipe" id="equipe"></div>
+                </div>
+                <div>
+                  <h2><i data-lucide="flag"></i>Próximo marco</h2>
+                  <p id="marco"></p>
+                </div>
+              </article>
+            </div>
+
+            <!-- Barra de tarefas -->
+            <div class="plan-barra">
+              <h2>Tarefas do Planejamento</h2>
+              <div class="alterna" role="group" aria-label="Modo de visualização">
+                <button type="button" data-vista="kanban" aria-pressed="true"><i data-lucide="columns-3"></i>Kanban</button>
+                <button type="button" data-vista="lista" aria-pressed="false"><i data-lucide="list"></i>Lista</button>
+              </div>
+              <select id="filtro" aria-label="Filtrar tarefas">
+                <option value="todas">Todas as tarefas</option>
+                <option value="alta">Prioridade alta</option>
+                <option value="media">Prioridade média</option>
+                <option value="baixa">Prioridade baixa</option>
+                <option value="atrasadas">Atrasadas</option>
+                <option value="semana">Vencem em 7 dias</option>
+              </select>
+              <button class="btn-secondary" type="button" id="btn-tarefa" disabled>+ Nova Tarefa</button>
+            </div>
+
+            <div id="quadro"></div>
+          </div>
         </main>
 
       </div>
@@ -51,5 +133,45 @@
 
     <!-- Rodapé -->
     <footer class="footer" id="footer"></footer>
+
+    <!-- Tarefa -->
+    <dialog class="dlg" id="dlg-tarefa" aria-labelledby="dlg-tarefa-titulo">
+      <form id="form-tarefa">
+        <h2 id="dlg-tarefa-titulo">Nova tarefa</h2>
+        <label class="campo">Título<input id="t-titulo" required maxlength="80" autofocus></label>
+        <label class="campo">Responsável<input id="t-resp" maxlength="40" placeholder="Nome de quem vai executar"></label>
+        <div class="par">
+          <label class="campo">Prazo<input type="date" id="t-prazo"></label>
+          <label class="campo">Prioridade
+            <select id="t-prio"><option value="alta">Alta</option><option value="media" selected>Média</option><option value="baixa">Baixa</option></select>
+          </label>
+        </div>
+        <label class="campo">Status
+          <select id="t-status"><option value="pendente">A fazer</option><option value="em-andamento">Em andamento</option><option value="concluido">Concluído</option></select>
+        </label>
+        <p class="form-erro" id="t-erro" role="alert" hidden></p>
+        <div class="dlg-acoes">
+          <button type="button" class="btn-perigo" id="t-excluir" hidden>Excluir</button>
+          <button type="button" class="btn-contorno" data-fechar>Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Lembrete -->
+    <dialog class="dlg" id="dlg-lembrete" aria-labelledby="dlg-lembrete-titulo">
+      <form id="form-lembrete">
+        <h2 id="dlg-lembrete-titulo">Novo lembrete</h2>
+        <p class="nota" id="l-dia"></p>
+        <label class="campo">Lembrete<input id="l-texto" required maxlength="80" autofocus></label>
+        <p class="form-erro" id="l-erro" role="alert" hidden></p>
+        <div class="dlg-acoes">
+          <button type="button" class="btn-contorno" data-fechar>Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
   </body>
 </html>
