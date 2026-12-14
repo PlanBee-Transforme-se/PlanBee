@@ -670,3 +670,50 @@
     }
 
 }
+
+/* ========================================
+   RESPONSIVIDADE — TABLET (651px a 900px)
+======================================== */
+
+@media (min-width: 651px) and (max-width: 900px) {
+
+    /* Indicadores em 2 colunas, para os valores não serem cortados */
+    .dashboard-stats {
+        flex-wrap: wrap;
+    }
+
+    .stat-card {
+        flex: 1 1 calc(50% - 6px);
+    }
+
+    /* Eventos: cards em grade (2 por linha) e o botão de criar embaixo */
+    .dashboard-events__content {
+        flex-direction: column;
+    }
+
+    .event-cards {
+        flex-wrap: wrap;
+    }
+
+    .event-card {
+        flex: 1 1 calc(50% - 6px);
+    }
+
+    .btn-criar-evento {
+        flex-basis: auto;
+        min-height: 70px;
+    }
+}
+
+/* Celular: o texto longo quebra em vez de empurrar o layout */
+@media (max-width: 650px) {
+
+    .stat-card strong {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .event-card__status {
+        white-space: normal;
+    }
+}
