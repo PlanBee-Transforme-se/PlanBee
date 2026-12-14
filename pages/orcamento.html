@@ -6,6 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="PlanBee: organize eventos, tarefas e orçamento em um só lugar.">
   <title>PlanBee | Orçamento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/themes.css">
   <link rel="stylesheet" href="../css/modals.css">
@@ -29,20 +32,145 @@
       <!-- Cabeçalho -->
       <header class="topbar" id="header"></header>
 
-      <main class="main-content" id="conteudo-principal">
-        <h1>Orçamento</h1>
-        <section aria-labelledby="resumo-financeiro">
-          <h2 id="resumo-financeiro">Resumo financeiro</h2>
-          <p>Orçamento total, despesas e saldo disponível aparecerão aqui.</p>
-        </section>
+      <main class="main-content orc" id="conteudo-principal">
 
-        <section aria-labelledby="despesas" >
-          <h2 id="despesas">Despesas do evento</h2>
-          <button type="button" disabled>+ Nova despesa (em desenvolvimento)</button>
-          <div id="lista-de-despesas">
-            <p>As despesas cadastradas aparecerão aqui.</p>
+        <section class="orc-banner">
+          <div class="orc-banner-texto">
+            <h1>Orçamento</h1>
+            <p>Acompanhe os gastos do seu evento, controle o orçamento por categoria e mantenha tudo dentro do planejado.</p>
+          </div>
+          <span class="orc-banner-icone" aria-hidden="true"><i data-lucide="wallet"></i></span>
+          <div class="orc-banner-acoes">
+            <label class="orc-evento">
+              <span>Evento selecionado</span>
+              <select id="sel-evento"></select>
+            </label>
+            <button class="btn-secondary" type="button" id="btn-nova-despesa">+ Nova Despesa</button>
           </div>
         </section>
+
+        <!-- Sem eventos -->
+        <section class="card orc-vazio" id="vazio" hidden>
+          <h2>Nenhum evento para controlar ainda</h2>
+          <p>Cadastre um evento e defina o orçamento total dele para acompanhar as despesas aqui.</p>
+          <a class="btn-primary" href="eventos.html">Ir para Eventos</a>
+        </section>
+
+        <div class="orc-conteudo" id="orc-conteudo">
+
+          <p class="orc-aviso" id="aviso-orcamento" hidden>
+            <i data-lucide="info"></i>
+            <span>Este evento ainda não tem orçamento total. Edite o evento para definir o valor.</span>
+            <a href="eventos.html">Ir para Eventos</a>
+          </p>
+
+          <!-- Indicadores -->
+          <section class="orc-stats" aria-label="Resumo financeiro">
+            <article class="card orc-stat">
+              <span class="orc-stat-icone"><i data-lucide="circle-dollar-sign"></i></span>
+              <div>
+                <p>Orçamento total</p>
+                <strong id="v-total">R$ 0</strong>
+              </div>
+            </article>
+            <article class="card orc-stat">
+              <span class="orc-stat-icone"><i data-lucide="wallet"></i></span>
+              <div>
+                <p>Gasto <small>(pago + pendente)</small></p>
+                <strong id="v-gasto">R$ 0</strong>
+              </div>
+              <span class="orc-pill" id="p-gasto">0% do total</span>
+            </article>
+            <article class="card orc-stat">
+              <span class="orc-stat-icone"><i data-lucide="layers"></i></span>
+              <div>
+                <p>Disponível</p>
+                <strong id="v-disp">R$ 0</strong>
+              </div>
+              <span class="orc-pill" id="p-disp">0% do total</span>
+            </article>
+          </section>
+
+          <!-- Gráficos -->
+          <div class="orc-linha">
+            <section class="card orc-resumo" aria-labelledby="t-resumo">
+              <header class="orc-cab">
+                <h2 id="t-resumo">Resumo do Orçamento</h2>
+                <select id="sel-resumo" aria-label="Agrupar resumo">
+                  <option value="categoria">Por categoria</option>
+                  <option value="status">Por status</option>
+                </select>
+              </header>
+              <div class="orc-resumo-corpo">
+                <div class="orc-donut" id="donut" role="img" aria-label="Distribuição dos gastos">
+                  <div class="orc-donut-centro">
+                    <strong id="donut-pct">0%</strong>
+                    <span id="donut-valor">R$ 0</span>
+                    <small>gasto</small>
+                  </div>
+                </div>
+                <ul class="orc-legenda" id="legenda"></ul>
+              </div>
+            </section>
+
+            <section class="orc-escuro orc-evolucao" aria-labelledby="t-evolucao">
+              <header class="orc-cab">
+                <h2 id="t-evolucao">Evolução dos Gastos</h2>
+                <select id="sel-grafico" aria-label="Tipo do gráfico">
+                  <option value="acumulado">Acumulado</option>
+                  <option value="dia">Por dia</option>
+                </select>
+              </header>
+              <div id="grafico" class="orc-grafico"></div>
+            </section>
+          </div>
+
+          <!-- Despesas e categorias -->
+          <div class="orc-linha orc-linha-despesas">
+            <section class="orc-escuro orc-despesas" id="despesas" aria-labelledby="t-despesas">
+              <header class="orc-cab">
+                <h2 id="t-despesas">Despesas</h2>
+                <div class="orc-filtros">
+                  <input type="search" id="busca" placeholder="Buscar despesa..." aria-label="Buscar despesa">
+                  <select id="filtro-cat" aria-label="Filtrar por categoria">
+                    <option value="todas">Todas as categorias</option>
+                  </select>
+                </div>
+              </header>
+              <div class="orc-tabela-wrap">
+                <table class="orc-tabela">
+                  <thead>
+                    <tr><th>Item</th><th>Categoria</th><th>Data</th><th>Valor</th><th>Status</th><th><span class="sr">Ações</span></th></tr>
+                  </thead>
+                  <tbody id="tabela"></tbody>
+                </table>
+              </div>
+              <div class="orc-tabela-vazio" id="tabela-vazio" hidden>
+                <p id="tabela-vazio-texto">Nenhuma despesa cadastrada neste evento.</p>
+                <button class="btn-contorno-claro" type="button" id="btn-exemplo">Carregar despesas de exemplo</button>
+              </div>
+            </section>
+
+            <div class="orc-coluna">
+              <section class="card orc-categorias" aria-labelledby="t-cat">
+                <header class="orc-cab">
+                  <h2 id="t-cat">Categorias <small>(gasto / orçamento)</small></h2>
+                  <button class="orc-link" type="button" id="btn-limites">Definir limites</button>
+                </header>
+                <ul id="categorias"></ul>
+              </section>
+
+              <section class="card orc-movs" aria-labelledby="t-movs">
+                <header class="orc-cab">
+                  <h2 id="t-movs">Últimas movimentações</h2>
+                  <a class="orc-link" href="#despesas">Ver todas →</a>
+                </header>
+                <ul id="movs"></ul>
+              </section>
+            </div>
+          </div>
+
+        </div>
       </main>
 
     </div>
@@ -51,6 +179,44 @@
 
   <!-- Rodapé -->
   <footer class="footer" id="footer"></footer>
+
+  <!-- Despesa -->
+  <dialog class="dlg" id="dlg-despesa" aria-labelledby="dlg-despesa-titulo">
+    <form id="form-despesa">
+      <h2 id="dlg-despesa-titulo">Nova despesa</h2>
+      <label class="campo">Item<input id="d-item" required maxlength="80" placeholder="Ex.: Bolo personalizado"></label>
+      <div class="par">
+        <label class="campo">Categoria<select id="d-cat"></select></label>
+        <label class="campo">Data<input type="date" id="d-data" required></label>
+      </div>
+      <div class="par">
+        <label class="campo">Valor (R$)<input type="number" id="d-valor" required min="0.01" max="1000000000" step="0.01" inputmode="decimal"></label>
+        <label class="campo">Status
+          <select id="d-status"><option value="pendente">Pendente</option><option value="pago">Pago</option></select>
+        </label>
+      </div>
+      <p class="erro" id="d-erro" role="alert" hidden></p>
+      <div class="dlg-acoes">
+        <button type="button" class="btn-contorno" data-fechar>Cancelar</button>
+        <button type="submit" class="btn-primary">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Limites por categoria -->
+  <dialog class="dlg" id="dlg-limites" aria-labelledby="dlg-limites-titulo">
+    <form id="form-limites">
+      <h2 id="dlg-limites-titulo">Limite por categoria</h2>
+      <p class="nota">Quanto você planeja gastar em cada categoria. Deixe em branco para não definir limite.</p>
+      <div id="limites-campos" class="limites-campos"></div>
+      <div class="dlg-acoes">
+        <button type="button" class="btn-contorno" data-fechar>Cancelar</button>
+        <button type="submit" class="btn-primary">Salvar limites</button>
+      </div>
+    </form>
+  </dialog>
+
+  <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
 </body>
 
 </html>
