@@ -364,14 +364,14 @@
         "ir-planos": () => abrirAba(document.querySelector("#aba-planos"), true),
         cancelar: () => confirmar({
             titulo: "Cancelar assinatura demonstrativa?",
-            texto: "Você voltará ao plano Grátis. Seus eventos, tarefas e despesas serão mantidos.",
+            texto: "Você voltará ao plano Grátis. Seus eventos, tarefas, despesas e lembretes serão mantidos.",
             botao: "Cancelar assinatura",
             perigo: true,
             aoConfirmar: () => definirPlano("gratis", "Você voltou ao plano Grátis na demonstração.")
         }),
         excluir: () => confirmar({
             titulo: "Excluir sua conta?",
-            texto: "Sua conta, suas preferências e seus eventos, tarefas e despesas serão excluídos deste navegador. Essa ação não pode ser desfeita.",
+            texto: "Sua conta, suas preferências e seus eventos, tarefas, despesas e lembretes serão excluídos deste navegador. Essa ação não pode ser desfeita.",
             botao: "Excluir conta",
             perigo: true,
             aoConfirmar: () => {

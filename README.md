@@ -26,9 +26,10 @@ Com uma interface intuitiva, responsiva e personalizável, o PlanBee busca propo
 - **Home:** apresentação da plataforma, cadastro, login e consulta de planos.
 - **Dashboard:** visualização de indicadores, orçamento, próximas tarefas e eventos cadastrados.
 - **Eventos:** criação, edição, visualização, duplicação, exclusão, busca e filtragem de eventos.
-- **Planejamento (em desenvolvimento):** organização de tarefas, prazos, prioridades e responsáveis.
-- **Orçamento (em desenvolvimento):** acompanhamento de despesas e controle financeiro dos eventos.
+- **Planejamento:** tarefas em Kanban ou lista, prazos, prioridades, responsáveis, calendário e lembretes por evento.
+- **Orçamento:** despesas pagas e pendentes, filtros, gráficos de gastos e limites por categoria.
 - **Configurações:** personalização do perfil, temas, cores, planos e preferências da conta.
+- **Sobre:** apresentação do projeto, equipe e relação com os Objetivos de Desenvolvimento Sustentável.
 
 ## 💻 Tecnologias utilizadas
 
@@ -87,6 +88,7 @@ arquivo js/storage.js.
 - STORAGE_KEYS.EVENTOS
 - STORAGE_KEYS.TAREFAS
 - STORAGE_KEYS.DESPESAS
+- STORAGE_KEYS.LEMBRETES
 - STORAGE_KEYS.CONFIGURACOES
 
 ### Relacionamento dos dados
@@ -95,7 +97,7 @@ Cada usuário possui um identificador único.
 
 Os eventos são vinculados aos usuários pelo usuarioId.
 
-As tarefas e despesas são vinculadas aos eventos
+As tarefas, despesas e lembretes são vinculados aos eventos
 pelo eventoId.
 
 O Dashboard consulta esses dados para calcular
@@ -157,11 +159,16 @@ Períodos: mensal, anual.
     contato: "",
     convidados: 120,
     status: "planejando",
-    orcamento: 5000
+    orcamento: 5000,
+    orcamentoCategorias: { decoracao: 500, alimentacao: 2000 }
 }
 ```
 
 Status: planejando, em-andamento, concluido.
+
+`orcamentoCategorias` é opcional e guarda limites numéricos por categoria:
+`decoracao`, `alimentacao`, `bebidas`, `estrutura` e `outros`. A edição do evento
+preserva esses limites; o orçamento total é definido na página Eventos.
 
 ### Tarefa
 
@@ -181,6 +188,11 @@ Status: planejando, em-andamento, concluido.
 Prioridades: baixa, media, alta.
 Status: pendente, em-andamento, concluido.
 
+`normalizarStatusTarefa(status)` permite ler tarefas legadas com `fazer` e
+`andamento` como `pendente` e `em-andamento`. Planejamento e Dashboard usam a
+mesma interpretação. Novas tarefas usam os valores canônicos; a leitura não
+reescreve silenciosamente os registros de outras contas.
+
 ### Despesa
 
 ```js
@@ -197,17 +209,61 @@ Status: pendente, em-andamento, concluido.
 
 Status: pendente, pago.
 
+O nome da despesa usa `descricao`. Orçamento também lê o campo legado `item`;
+ao editar uma despesa legada, grava `descricao` e remove `item` daquele registro.
+
+### Lembrete
+
+```js
+{
+    id: "lembrete-01",
+    eventoId: "evento-01",
+    data: "2026-12-15",
+    texto: "Conferir o material da apresentação"
+}
+```
+
+Os lembretes aparecem no calendário e na lista do Planejamento. Não são enviados
+por e-mail nem geram notificações do sistema. São incluídos na exportação da
+conta e removidos junto com o evento ou a conta a que pertencem.
+
 ### Regras gerais
 
 - Gerar IDs utilizando a função gerarId().
 - Armazenar datas no formato AAAA-MM-DD.
 - Armazenar valores monetários como números.
-- Armazenar usuários, eventos, tarefas e despesas em arrays.
+- Armazenar usuários, eventos, tarefas, despesas e lembretes em arrays.
 - Armazenar a sessão como um objeto.
 - Utilizar as chaves definidas em STORAGE_KEYS.
 - Filtrar os eventos pelo ID do usuário logado.
-- Filtrar tarefas e despesas pelo ID do evento.
+- Filtrar tarefas, despesas e lembretes pelo ID do evento.
 - Não armazenar senhas reais.
+
+### Alterações vinculadas ao evento
+
+As páginas usam os helpers abaixo para conferir a sessão e a existência do
+evento antes de gravar, inclusive quando outra aba removeu o evento ou trocou
+a conta:
+
+- `obterEventoDaConta(eventoId, usuarioIdEsperado)`: retorna o evento da conta ou
+  `null`; recusa identificadores ambíguos entre eventos.
+- `alterarRegistrosDoEvento(chave, eventoId, usuarioIdEsperado, atualizar)`:
+  o callback recebe somente as tarefas, despesas ou lembretes daquele evento e
+  devolve a lista atualizada. Os registros dos outros eventos são preservados.
+- `alterarEventoDaConta(eventoId, usuarioIdEsperado, atualizar)`: atualiza o
+  evento mantendo seu identificador e sua conta proprietária.
+- `excluirEventoDaConta(eventoId, usuarioIdEsperado)`: remove o evento e suas
+  tarefas, despesas e lembretes, tentando restaurar os dados se uma etapa falhar.
+
+As mutações retornam `true` ou `false`. Coleções inválidas não são substituídas
+por listas vazias; os formulários só confirmam sucesso depois de uma gravação
+bem-sucedida. `lerListaDoArmazenamento(chave)` lança erro quando a coleção não
+é um array ou quando seu JSON não pode ser lido.
+
+Planejamento e Orçamento compartilham a seleção local em
+`planbee_evento_selecionado`, sempre validando se o evento pertence à sessão.
+Os dados exibidos são atualizados quando eventos, tarefas ou despesas mudam em
+outra aba. A proteção é demonstrativa e não substitui autorização no servidor.
 
 ## Configurações por conta
 
@@ -250,7 +306,7 @@ Outros helpers da conta:
 
 - `obterUsuarioDaSessao(usuarioIdEsperado)`: retorna a conta da sessão ou `null`.
 - `obterDadosExportacao(usuarioIdEsperado)`: reúne somente os dados da conta atual,
-  sem sessão ou senhas. Tarefas e despesas são selecionadas pelos IDs dos eventos.
+  sem sessão ou senhas. Tarefas, despesas e lembretes são selecionados pelos IDs dos eventos.
 - `excluirContaUsuario(usuarioIdEsperado)`: exclui somente a conta atual e seus
   registros vinculados, preservando outras contas.
 
@@ -275,4 +331,7 @@ node --test tests/storage.test.cjs
 
 Os testes usam dados fictícios e armazenamento em memória. Cobrem isolamento entre
 contas, exportação, exclusão, migração das preferências, planos, troca de sessão,
-dados inválidos e falhas de gravação.
+dados inválidos e falhas de gravação. Também cobrem alterações por evento,
+compatibilidade dos status das tarefas, lembretes e restauração de exclusões
+parciais. A aparência e os comportamentos nativos do navegador devem ser
+conferidos na revisão manual.
