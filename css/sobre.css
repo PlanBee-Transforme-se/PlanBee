@@ -1,1 +1,207 @@
-/* Estilos da página Sobre. */
+.about-page {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Card azul (hero e equipe) */
+.about-card {
+    background: linear-gradient(120deg, #101d38, #294c91);
+    color: #fff;
+    border-radius: 16px;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+}
+
+.team-photo,
+.team-photo img,
+.ods-hex {
+    clip-path: polygon(
+        25% 5%, 75% 5%,
+        100% 50%, 75% 95%,
+        25% 95%, 0% 50%
+    );
+}
+
+
+.about-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 6px 24px;
+    padding: 18px 24px 22px;
+    text-align: center;
+}
+
+.about-title {
+    grid-column: 1 / -1; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: clamp(34px, 4.6vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.about-logo {
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+}
+
+.about-description p,
+.about-purpose p {
+    font-size: clamp(17px, 1.8vw, 21px);
+    line-height: 1.6;
+}
+
+.about-purpose h2 {
+    font-size: clamp(17px, 1.8vw, 21px);
+    font-weight: 700;
+    margin: 2px 0 10px;
+}
+
+/* ========================================
+   ODS (hexágonos lado a lado)
+======================================== */
+
+.ods-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.ods-hex {
+    width: 120px;
+    height: 120px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 10px 22px;
+    color: #fff;
+}
+
+.ods-4  { background: #111827; }
+.ods-17 { background: #0f1a33; margin-top: 24px; } /* o do meio fica mais baixo */
+.ods-11 { background: #ffc629; }
+
+.ods-number {
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.ods-hex strong {
+    font-size: 9px;
+    line-height: 1.15;
+    text-transform: uppercase;
+}
+
+.ods-symbol {
+    font-size: 22px;
+    margin-top: 4px;
+}
+
+
+
+.team-section {
+    padding: 14px 18px 18px;
+}
+
+.team-section > h2 {
+    text-align: center;
+    font-size: clamp(22px, 2.6vw, 30px);
+    margin-bottom: 16px;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.team-member {
+    text-align: center;
+    min-width: 0;
+}
+
+.team-photo {
+    width: 95px;
+    height: 95px;
+    margin: 0 auto 12px;
+    padding: 6px;
+    background: #ffc629;
+}
+
+.team-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #fff;
+}
+
+.team-member h3 {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.team-member p {
+    font-size: 13px;
+    line-height: 1.4;
+    color: #e4eaf5;
+}
+
+
+
+@media (max-width: 1050px) {
+
+    .team-grid {
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 22px;
+    }
+}
+
+
+
+@media (max-width: 700px) {
+
+    .about-hero {
+        grid-template-columns: 1fr;
+        padding: 20px 16px;
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 380px) {
+
+    .ods-hex {
+        width: 92px;
+        height: 92px;
+    }
+
+    .team-photo {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+
+@media (min-width: 651px) {
+
+    .app-shell > .sidebar {
+        position: sticky;
+        top: var(--espacamento);
+        align-self: flex-start;
+        height: calc(100vh - 3 * var(--espacamento) - var(--altura-footer));
+        overflow-y: auto;
+    }
+}
