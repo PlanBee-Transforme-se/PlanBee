@@ -40,9 +40,9 @@
     // ==============================
 
     const INTEGRANTES = [
-        { nome: "Thallya Bianka", papel: "Product Owner e UX/UI", foto: "thallya.png" },
-        { nome: "Victor Barros", papel: "Scrum Master e Dev", foto: "victor.png" },
-        { nome: "Ryan Angelo", papel: "Tech Lead e Dev", foto: "ryan.png" },
+        { nome: "Thallya Bianka", papel: "Product Owner, UI/UX e Dev", foto: "thallya.png" },
+        { nome: "Victor Barros", papel: "Scrum Master, UI/UX e Dev", foto: "victor.png" },
+        { nome: "Ryan Angelo", papel: "Tech Lead, UI/UX e Dev", foto: "ryan.png" },
         { nome: "Isabelle Souza", papel: "Dev", foto: "isabelle.png" },
         { nome: "Alana Rocha", papel: "Dev", foto: "alana.png" },
         // Para incluir mais alguém: salve a foto em assets/images/ e descomente/adicione a linha.
