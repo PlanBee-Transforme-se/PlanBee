@@ -6,141 +6,108 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="PlanBee: organize eventos, tarefas e orçamento em um só lugar.">
   <title>PlanBee | Sobre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/themes.css">
   <link rel="stylesheet" href="../css/modals.css">
   <link rel="stylesheet" href="../css/sobre.css">
   <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="../js/storage.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/modals.js" defer></script>
+  <script src="../js/sobre.js" defer></script>
 </head>
 
 <body class="app-layout">
 
+  <!-- Menu lateral -->
   <div class="app-shell">
 
-  
     <aside class="sidebar" id="sidebar"></aside>
 
     <div class="app-main">
 
-      
+      <!-- Cabeçalho -->
       <header class="topbar" id="header"></header>
 
-      <main class="main-content" id="conteudo-principal">
+      <!-- Conteúdo específico da página -->
+      <main class="main-content sobre" id="conteudo-principal">
 
-        <div class="about-page">
+        <!-- O que é a PlanBee (dois textos que se alternam) -->
+        <section class="sobre-hero" id="sobre-hero" aria-labelledby="sobre-titulo">
+          <h1 id="sobre-titulo">
+            O que é a
+            <span class="sobre-marca">
+              <img src="../assets/images/Logo 01.png" alt="PlanBee">?
+            </span>
+          </h1>
 
-         
-          <section class="about-hero about-card">
+          <div class="sobre-mensagens">
+            <p class="sobre-msg ativa" data-msg>
+              Plataforma pensada para organizar, planejar e controlar todos os detalhes dos seus eventos.
+            </p>
+            <p class="sobre-msg" data-msg aria-hidden="true">
+              Nascida como um Projeto Integrador do <strong>Instituto PROA</strong> (curso <em>Transforme-se</em>)
+              em parceria com a <strong>Serasa Experian.</strong><br>
+              Somos o grupo 1 da <strong>SP19 2026</strong> e desenvolvemos a ideia:
+              “<strong>Evento em Equipe</strong>”
+            </p>
+          </div>
 
-            <h1 class="about-title">
-              O que é a
-              <img src="../assets/images/Logo PlanBee 1.svg" alt="PlanBee" class="about-logo">
-              ?
-            </h1>
+          <div class="sobre-controles" role="group" aria-label="Controles da troca de texto">
+            <button class="sobre-pausa" id="sobre-pausa" type="button" aria-pressed="false"
+              aria-label="Pausar a troca de texto">
+              <svg class="ic-pausa" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                stroke-width="3" stroke-linecap="round" aria-hidden="true">
+                <path d="M8 5v14M16 5v14" />
+              </svg>
+              <svg class="ic-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M7 4.5v15l12-7.5z" />
+              </svg>
+            </button>
+            <div class="sobre-pontos" id="sobre-pontos"></div>
+          </div>
+        </section>
 
-            <div class="about-description">
-              <p>
-                Nascida como um Projeto Integrador do <strong>Instituto PROA</strong>
-                (curso <em>Transforme-se</em>) em parceria com a
-                <strong>Serasa Experian.</strong>
-                Somos o grupo 1 da <strong>SP19 2026</strong> e desenvolvemos a ideia:
-                “<strong>Evento em Equipe</strong>”
-              </p>
+        <div class="sobre-linha">
+
+          <!-- Equipe (carrossel) -->
+          <section class="sobre-card sobre-equipe" aria-labelledby="titulo-equipe">
+            <h2 id="titulo-equipe">Quem ergueu essa colmeia?</h2>
+
+            <div class="carrossel" role="group" aria-roledescription="carrossel" aria-label="Integrantes da equipe">
+              <button class="car-btn" id="car-ant" type="button" aria-label="Integrante anterior">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+
+              <ul class="car-faixa" id="equipe-faixa"></ul>
+
+              <button class="car-btn" id="car-prox" type="button" aria-label="Próximo integrante">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
             </div>
 
-            
-            <div class="about-purpose">
-              <p>
-                Plataforma pensada para organizar, planejar e controlar todos
-                os detalhes dos seus eventos.
-              </p>
-
-              <h2>Alinhada aos ODS:</h2>
-
-              <div class="ods-container">
-
-                <div class="ods-hex ods-4">
-                  <span class="ods-number">4</span>
-                  <strong>Educação de qualidade</strong>
-                  <span class="ods-symbol" aria-hidden="true">📖</span>
-                </div>
-
-                <div class="ods-hex ods-17">
-                  <span class="ods-number">17</span>
-                  <strong>Parcerias e meios de implementação</strong>
-                  <span class="ods-symbol" aria-hidden="true">🤝</span>
-                </div>
-
-                <div class="ods-hex ods-11">
-                  <span class="ods-number">11</span>
-                  <strong>Cidades e comunidades sustentáveis</strong>
-                  <span class="ods-symbol" aria-hidden="true">🏙️</span>
-                </div>
-
-              </div>
-            </div>
-
+            <div class="car-pontos" id="car-pontos"></div>
           </section>
 
-          <!-- Equipe PlanBee -->
-          <section class="team-section about-card">
+          <!-- ODS (aparecem um de cada vez) -->
+          <section class="sobre-card sobre-ods" aria-labelledby="titulo-ods">
+            <h2 id="titulo-ods">Projeto alinhado aos ODS:</h2>
 
-            <h2>Quem ergueu essa colmeia?</h2>
-
-            <div class="team-grid">
-
-              <article class="team-member">
-                <div class="team-photo">
-                  <img src="../assets/images/thallya.png" alt="Thallya Bianka">
-                </div>
-                <h3>Thallya Bianka</h3>
-                <p>Product Owner<br>e QA</p>
-              </article>
-
-              <article class="team-member">
-                <div class="team-photo">
-                  <img src="../assets/images/victor.jpeg" alt="Victor Barros">
-                </div>
-                <h3>Victor Barros</h3>
-                <p>Scrum Master<br>e Dev</p>
-              </article>
-
-              <article class="team-member">
-                <div class="team-photo">
-                  <img src="../assets/images/isabelle.jpeg" alt="Isabelle Souza">
-                </div>
-                <h3>Isabelle Souza</h3>
-                <p>Dev</p>
-              </article>
-
-              <article class="team-member">
-                <div class="team-photo">
-                  <img src="../assets/images/ryan .jpeg" alt="Ryan Angelo">
-                </div>
-                <h3>Ryan Angelo</h3>
-                <p>Tech Lead<br>e Dev</p>
-              </article>
-
-              <article class="team-member">
-                <div class="team-photo">
-                  <img src="../assets/images/thabata.jpeg" alt="Thabata Stephanie">
-                </div>
-                <h3>Thabata Stephanie</h3>
-                <p>UI/UX</p>
-              </article>
-
-              <article class="team-member">
-                <div class="team-photo">
-                  <img src="../assets/images/alana.jpeg" alt="Alana Rocha">
-                </div>
-                <h3>Alana Rocha</h3>
-                <p>Dev</p>
-              </article>
-
+            <div class="ods-colmeia" id="ods-colmeia">
+              <img class="ods ods-4" src="../assets/images/ODS_4.png" alt="ODS 4: Educação de qualidade">
+              <img class="ods ods-17" src="../assets/images/ODS_17.png"
+                alt="ODS 17: Parcerias para a implementação dos objetivos">
+              <img class="ods ods-11" src="../assets/images/ODS_11.png" alt="ODS 11: Cidades e comunidades sustentáveis">
             </div>
-
           </section>
 
         </div>
@@ -148,10 +115,11 @@
       </main>
 
     </div>
+
   </div>
 
+  <!-- Rodapé -->
   <footer class="footer" id="footer"></footer>
-
 </body>
 
 </html>

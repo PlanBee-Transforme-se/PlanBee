@@ -1,207 +1,426 @@
-.about-page {
+/* Estilos da página Sobre. */
+
+.sobre {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento);
+  font-family: "Arimo", var(--fonte-principal);
+  color: #fff;
+}
+
+.sobre h1,
+.sobre h2,
+.sobre strong.nome {
+  font-family: "Montserrat", var(--fonte-principal);
+}
+
+/* Cartões azuis (mesmo degradê do protótipo, nos dois temas) */
+.sobre-hero,
+.sobre-card {
+  background: linear-gradient(135deg, #0f1d3d 0%, #1c3875 55%, #2a4c97 100%);
+  border-radius: var(--raio-borda);
+  box-shadow: var(--sombra);
+}
+
+.sobre :focus-visible {
+  outline: 3px solid var(--cor-primaria);
+  outline-offset: 3px;
+}
+
+/* ---------- O que é a PlanBee ---------- */
+
+.sobre-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 32px);
+  padding: clamp(24px, 3.5vw, 48px) clamp(16px, 3vw, 40px);
+  text-align: center;
+}
+
+.sobre-hero h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  font-size: clamp(30px, 4.4vw, 64px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.sobre-marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15em;
+  white-space: nowrap;
+}
+
+.sobre-hero h1 img {
+  height: 2.5em;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Os dois textos ocupam a mesma célula: a altura é a do maior */
+.sobre-mensagens {
+  display: grid;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.sobre-msg {
+  grid-area: 1 / 1;
+  align-self: center;
+  font-size: clamp(18px, 2.5vw, 36px);
+  line-height: 1.35;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.9s ease, visibility 0.9s;
+}
+
+.sobre-msg.ativa {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sobre-msg strong {
+  font-weight: 700;
+}
+
+.sobre-controles {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sobre-pausa {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+}
+
+.sobre-pausa:hover {
+  background: rgb(255 255 255 / 0.25);
+}
+
+.sobre-pausa[aria-pressed="false"] .ic-play,
+.sobre-pausa[aria-pressed="true"] .ic-pausa {
+  display: none;
+}
+
+.sobre-pontos {
+  display: flex;
+  gap: 4px;
+}
+
+.sobre-ponto {
+  padding: 9px 4px;
+  border: none;
+  background: none;
+}
+
+.sobre-ponto span {
+  position: relative;
+  display: block;
+  width: 40px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.3);
+}
+
+/* A barra do ponto ativo enche durante o tempo de leitura do texto */
+.sobre-ponto[aria-current="true"] span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cor-primaria);
+  transform-origin: left;
+  animation: sobre-progresso var(--duracao, 8s) linear forwards;
+}
+
+.sobre-hero.em-pausa .sobre-ponto span::after {
+  animation-play-state: paused;
+}
+
+@keyframes sobre-progresso {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ---------- Linha de baixo ---------- */
+
+.sobre-linha {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: var(--espacamento);
+}
+
+.sobre-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  padding: 22px 24px;
+}
+
+.sobre-card h2 {
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- Carrossel da equipe ---------- */
+
+.sobre-equipe {
+  container: equipe / inline-size;
+}
+
+.carrossel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.car-faixa {
+  --visiveis: 3;
+  --car-gap: 16px;
+
+  display: flex;
+  flex: 1;
+  gap: var(--car-gap);
+  min-width: 0;
+  padding-block: 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.car-faixa::-webkit-scrollbar {
+  display: none;
+}
+
+.membro {
+  flex: 0 0 calc((100% - (var(--visiveis) - 1) * var(--car-gap)) / var(--visiveis));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  scroll-snap-align: start;
+  text-align: center;
+}
+
+.membro img {
+  width: min(100%, 150px);
+  height: auto;
+}
+
+.membro strong {
+  font-family: "Montserrat", var(--fonte-principal);
+  font-size: clamp(14px, 1.2vw, 17px);
+  font-weight: 700;
+}
+
+.membro span {
+  font-size: clamp(13px, 1.1vw, 16px);
+  line-height: 1.25;
+  opacity: 0.92;
+}
+
+.car-btn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+  transition: background-color 0.2s;
+}
+
+.car-btn:hover {
+  background: var(--cor-primaria);
+  color: var(--cor-secundaria);
+}
+
+.car-pontos {
+  display: flex;
+  gap: 2px;
+}
+
+.car-pontos[hidden] {
+  display: none;
+}
+
+.car-ponto {
+  padding: 8px 5px;
+  border: none;
+  background: none;
+}
+
+.car-ponto span {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.35);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.car-ponto[aria-current="true"] span {
+  background: var(--cor-primaria);
+  transform: scale(1.2);
+}
+
+@container equipe (max-width: 460px) {
+  .car-faixa { --visiveis: 2; }
+}
+
+@container equipe (max-width: 360px) {
+  .car-faixa { --visiveis: 1; }
+}
+
+/* ---------- ODS ---------- */
+
+.sobre-ods {
+  justify-content: center;
+}
+
+/* Colmeia de 3 hexágonos: 4 (topo), 17 (direita, meio) e 11 (embaixo) */
+.ods-colmeia {
+  --hex-w: clamp(110px, 11vw, 160px);
+  --hex-h: calc(var(--hex-w) * 0.968);
+
+  position: relative;
+  width: calc(var(--hex-w) * 1.78);
+  height: calc(var(--hex-h) * 2.04);
+}
+
+.ods {
+  position: absolute;
+  width: var(--hex-w);
+  height: auto;
+  opacity: 0;
+}
+
+.ods-4 {
+  top: 0;
+  left: 0;
+  --dx: -70px; --dy: -50px; --rot: -14deg;
+}
+
+.ods-17 {
+  top: calc(var(--hex-h) * 0.52);
+  left: calc(var(--hex-w) * 0.77);
+  --dx: 90px; --dy: 10px; --rot: 14deg;
+}
+
+.ods-11 {
+  top: calc(var(--hex-h) * 1.04);
+  left: 0;
+  --dx: -50px; --dy: 90px; --rot: -10deg;
+}
+
+/* Um de cada vez; cada hexágono "encaixa" no anterior. Depois, um brilho curto */
+.ods-colmeia.visivel .ods {
+  animation:
+    ods-entrar 0.9s cubic-bezier(0.34, 1.4, 0.5, 1) both,
+    ods-brilho 0.9s ease-in-out 2.9s;
+}
+
+.ods-colmeia.visivel .ods-4 { animation-delay: 0.1s, 2.9s; }
+.ods-colmeia.visivel .ods-17 { animation-delay: 1.1s, 2.9s; }
+.ods-colmeia.visivel .ods-11 { animation-delay: 2s, 2.9s; }
+
+@keyframes ods-entrar {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.55);
+  }
+  55% { opacity: 1; }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ods-brilho {
+  0%, 100% { filter: none; }
+  50% { filter: drop-shadow(0 0 12px rgb(255 195 41 / 0.85)); }
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 1100px) {
+  .sobre-linha {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .sobre-card {
+    padding: 18px 14px;
+  }
+
+  .car-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Sem animações: os dois textos aparecem juntos e os ODS já montados */
+@media (prefers-reduced-motion: reduce) {
+  .sobre-mensagens {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 20px;
+  }
+
+  .sobre-msg {
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+  }
+
+  .sobre-controles {
+    display: none;
+  }
+
+  .car-faixa {
+    scroll-behavior: auto;
+  }
+
+  .ods {
+    opacity: 1;
+    animation: none !important;
+  }
 }
 
-/* Card azul (hero e equipe) */
-.about-card {
-    background: linear-gradient(120deg, #101d38, #294c91);
-    color: #fff;
-    border-radius: 16px;
-    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+/* Mesma regra quando o JS decide não alternar os textos */
+.sobre-hero.sem-rotacao .sobre-mensagens {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.team-photo,
-.team-photo img,
-.ods-hex {
-    clip-path: polygon(
-        25% 5%, 75% 5%,
-        100% 50%, 75% 95%,
-        25% 95%, 0% 50%
-    );
+.sobre-hero.sem-rotacao .sobre-msg {
+  opacity: 1;
+  visibility: visible;
 }
 
-
-.about-hero {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-    gap: 6px 24px;
-    padding: 18px 24px 22px;
-    text-align: center;
-}
-
-.about-title {
-    grid-column: 1 / -1; 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 14px;
-    font-size: clamp(34px, 4.6vw, 56px);
-    font-weight: 800;
-    line-height: 1.1;
-}
-
-.about-logo {
-    width: 220px;
-    max-width: 100%;
-    height: auto;
-}
-
-.about-description p,
-.about-purpose p {
-    font-size: clamp(17px, 1.8vw, 21px);
-    line-height: 1.6;
-}
-
-.about-purpose h2 {
-    font-size: clamp(17px, 1.8vw, 21px);
-    font-weight: 700;
-    margin: 2px 0 10px;
-}
-
-/* ========================================
-   ODS (hexágonos lado a lado)
-======================================== */
-
-.ods-container {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 6px;
-}
-
-.ods-hex {
-    width: 120px;
-    height: 120px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    padding: 10px 22px;
-    color: #fff;
-}
-
-.ods-4  { background: #111827; }
-.ods-17 { background: #0f1a33; margin-top: 24px; } /* o do meio fica mais baixo */
-.ods-11 { background: #ffc629; }
-
-.ods-number {
-    font-size: 24px;
-    font-weight: bold;
-    line-height: 1;
-}
-
-.ods-hex strong {
-    font-size: 9px;
-    line-height: 1.15;
-    text-transform: uppercase;
-}
-
-.ods-symbol {
-    font-size: 22px;
-    margin-top: 4px;
-}
-
-
-
-.team-section {
-    padding: 14px 18px 18px;
-}
-
-.team-section > h2 {
-    text-align: center;
-    font-size: clamp(22px, 2.6vw, 30px);
-    margin-bottom: 16px;
-}
-
-.team-grid {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 14px;
-}
-
-.team-member {
-    text-align: center;
-    min-width: 0;
-}
-
-.team-photo {
-    width: 95px;
-    height: 95px;
-    margin: 0 auto 12px;
-    padding: 6px;
-    background: #ffc629;
-}
-
-.team-photo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    background: #fff;
-}
-
-.team-member h3 {
-    font-size: 15px;
-    margin-bottom: 4px;
-}
-
-.team-member p {
-    font-size: 13px;
-    line-height: 1.4;
-    color: #e4eaf5;
-}
-
-
-
-@media (max-width: 1050px) {
-
-    .team-grid {
-        grid-template-columns: repeat(3, 1fr);
-        row-gap: 22px;
-    }
-}
-
-
-
-@media (max-width: 700px) {
-
-    .about-hero {
-        grid-template-columns: 1fr;
-        padding: 20px 16px;
-    }
-
-    .team-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 380px) {
-
-    .ods-hex {
-        width: 92px;
-        height: 92px;
-    }
-
-    .team-photo {
-        width: 80px;
-        height: 80px;
-    }
-}
-
-
-@media (min-width: 651px) {
-
-    .app-shell > .sidebar {
-        position: sticky;
-        top: var(--espacamento);
-        align-self: flex-start;
-        height: calc(100vh - 3 * var(--espacamento) - var(--altura-footer));
-        overflow-y: auto;
-    }
+.sobre-hero.sem-rotacao .sobre-controles {
+  display: none;
 }
